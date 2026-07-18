@@ -254,6 +254,8 @@
       font-size: 13px;
       font-weight: 790;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .segment[aria-pressed="true"] {
@@ -669,12 +671,14 @@
     }
 
     .text-button {
-      margin-top: 12px;
+      margin-top: 20px;
       padding: 8px 0;
+      width: 100%;
       background: transparent;
       color: #ffabab;
       font-size: 13px;
       font-weight: 750;
+      text-align: center;
     }
 
     /* Leaflet-tilpasninger */
@@ -806,25 +810,28 @@
 
     @media (max-width: 370px) {
       .subtitle {
-        max-width: 190px;
+        max-width: 170px;
       }
 
       .live-badge {
-        padding-inline: 8px;
+        padding-inline: 6px;
+        font-size: 11px;
       }
 
       .controls {
-        grid-template-columns: minmax(0, 1fr) 40px 40px 40px;
+        grid-template-columns: minmax(0, 1fr) 38px 38px 38px;
         gap: 5px;
-        padding-inline: 7px;
+        padding-inline: 6px;
       }
 
       .control-button {
-        width: 40px;
+        width: 38px;
+        height: 42px;
       }
 
       .segment {
-        font-size: 12px;
+        font-size: 11px;
+        padding: 6px 4px;
       }
     }
 
@@ -900,7 +907,7 @@
     <nav class="controls" aria-label="Kartkontroller">
       <div class="segmented" role="group" aria-label="Tidsperiode">
         <button class="segment" id="nowBtn" type="button" aria-pressed="true">
-          NÃ¥ Â· 10 min
+          Nå · 10 min
         </button>
         <button class="segment" id="hourBtn" type="button" aria-pressed="false">
           Siste 60 min
@@ -924,7 +931,7 @@
         class="control-button"
         id="ringsBtn"
         type="button"
-        aria-label="SlÃ¥ lynringer av eller pÃ¥"
+        aria-label="Slå lynringer av eller på"
         aria-pressed="true"
         title="Lynringer">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -956,7 +963,7 @@
       <div class="legend" aria-label="Lyntyper">
         <button class="legend-chip" id="cgFilterBtn" type="button" aria-pressed="true">
           <span class="legend-dot cg" aria-hidden="true"></span>
-          Skyâbakke
+          Sky–bakke
         </button>
         <button class="legend-chip" id="icFilterBtn" type="button" aria-pressed="true">
           <span class="legend-dot ic" aria-hidden="true"></span>
@@ -967,7 +974,7 @@
       <div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite">
         <div class="loading-box">
           <div class="spinner" aria-hidden="true"></div>
-          <p id="loadingText">Henter lynregistreringer â¦</p>
+          <p id="loadingText">Henter lynregistreringer …</p>
         </div>
       </div>
 
@@ -982,13 +989,13 @@
               stroke-linejoin="round"/>
           </svg>
           <h2 id="messageTitle">Lynkartet er ikke konfigurert</h2>
-          <p id="messageText">Legg inn en Frost-klient-ID for Ã¥ hente lynregistreringer.</p>
+          <p id="messageText">Legg inn en Frost-klient-ID for å hente lynregistreringer.</p>
           <div class="message-actions">
             <button class="primary-button" id="messageSettingsBtn" type="button">
               Konfigurer
             </button>
             <button class="secondary-button" id="messageRetryBtn" type="button">
-              PrÃ¸v igjen
+              Prøv igjen
             </button>
           </div>
         </div>
@@ -997,7 +1004,7 @@
 
     <footer class="statusbar">
       <div class="status-copy" aria-live="polite">
-        <div class="status-main" id="statusMain">GjÃ¸r kartet klart â¦</div>
+        <div class="status-main" id="statusMain">Gjør kartet klart …</div>
         <div class="status-sub" id="statusSub">Kartutsnitt og zoom lagres automatisk.</div>
       </div>
     </footer>
@@ -1017,7 +1024,7 @@
       <h2 id="settingsTitle">Innstillinger</h2>
       <p>
         Kartet bruker MET Norges Frost-tjeneste for lynregistreringer.
-        Du trenger en gratis klient-ID. Den lagres bare lokalt i nettleseren pÃ¥ denne enheten.
+        Du trenger en gratis klient-ID. Den lagres bare lokalt i nettleseren på denne enheten.
       </p>
 
       <div class="setup-card">
@@ -1058,29 +1065,29 @@
 
       <h3>Slik fungerer visningen</h3>
       <p>
-        <strong>NÃ¥ Â· 10 min</strong> viser registreringene fra de siste ti minuttene.
+        <strong>Nå · 10 min</strong> viser registreringene fra de siste ti minuttene.
         <strong>Siste 60 min</strong> viser hele den siste timen.
-        Bytte mellom periodene endrer bare punktene â kartets posisjon og zoom beholdes.
+        Bytte mellom periodene endrer bare punktene – kartets posisjon og zoom beholdes.
       </p>
 
       <p class="notice">
-        <strong>Lyntyper:</strong> Gult viser skyâbakke-lyn. BlÃ¥tt viser lyn registrert i sky.
-        Trykk pÃ¥ forklaringene nederst i kartet for Ã¥ skjule eller vise en type.
+        <strong>Lyntyper:</strong> Gult viser sky–bakke-lyn. Blått viser lyn registrert i sky.
+        Trykk på forklaringene nederst i kartet for å skjule eller vise en type.
       </p>
 
       <p>
         Lynringene er en visuell animasjon rundt de nyeste registreringene.
-        De viser ikke en nÃ¸yaktig lydbÃ¸lge eller tordenfront.
+        De viser ikke en nøyaktig lydbølge eller tordenfront.
       </p>
 
       <p class="warning">
-        <strong>Sikkerhet:</strong> Data kan vÃ¦re forsinket, ufullstendig eller feilplassert.
-        Kartet skal ikke brukes alene for Ã¥ beskytte mennesker, bÃ¥ter, luftfart eller utstyr.
+        <strong>Sikkerhet:</strong> Data kan være forsinket, ufullstendig eller feilplassert.
+        Kartet skal ikke brukes alene for å beskytte mennesker, båter, luftfart eller utstyr.
       </p>
 
       <p>
-        Posisjon fungerer nÃ¥r siden ligger pÃ¥ en sikker HTTPS-adresse, for eksempel GitHub Pages.
-        FÃ¸rste gang siden Ã¥pnes, ber den om tilgang til posisjonen din.
+        Posisjon fungerer når siden ligger på en sikker HTTPS-adresse, for eksempel GitHub Pages.
+        Første gang siden åpnes, ber den om tilgang til posisjonen din.
       </p>
     </article>
   </div>
@@ -1093,16 +1100,6 @@
     (() => {
       "use strict";
 
-      /*
-       * LYNDATA
-       * -------
-       * Endepunkt: MET Norge Frost /lightning/v0.ualf
-       * Autentisering: HTTP Basic med klient-ID som brukernavn og tomt passord.
-       *
-       * Klient-ID legges inn via innstillingsvinduet og lagres i localStorage.
-       * Ingen klienthemmelighet brukes eller lagres.
-       */
-
       const CONFIG = {
         defaultCenter: [58.999, 10.035], // Stavern
         defaultZoom: 8,
@@ -1114,7 +1111,6 @@
         maxRenderedStrikes: 6000,
         maxAnimatedRings: 35,
 
-        // Omtrent Norge og nÃ¦rliggende havomrÃ¥der.
         norwayBounds: {
           south: 56.5,
           west: 2.0,
@@ -1146,17 +1142,13 @@
         set(key, value) {
           try {
             localStorage.setItem(key, String(value));
-          } catch {
-            // Kartet skal fortsatt virke dersom lokal lagring er blokkert.
-          }
+          } catch {}
         },
 
         remove(key) {
           try {
             localStorage.removeItem(key);
-          } catch {
-            // Ignorer.
-          }
+          } catch {}
         }
       };
 
@@ -1171,10 +1163,7 @@
           ) {
             return parsed;
           }
-        } catch {
-          // Bruk standardposisjon.
-        }
-
+        } catch {}
         return CONFIG.defaultCenter;
       }
 
@@ -1268,13 +1257,8 @@
 
       function describeAge(timestamp) {
         const minutes = ageMinutes(timestamp);
-
-        if (minutes < 1) {
-          return "under ett minutt siden";
-        }
-
-        const rounded = Math.round(minutes);
-        return `${rounded} min siden`;
+        if (minutes < 1) return "under ett minutt siden";
+        return `${Math.round(minutes)} min siden`;
       }
 
       function updateConnectionBadge() {
@@ -1287,7 +1271,7 @@
         );
       }
 
-      function setLoading(active, text = "Henter lynregistreringer â¦") {
+      function setLoading(active, text = "Henter lynregistreringer …") {
         state.loading = active;
         loadingText.textContent = text;
         loadingPanel.classList.toggle("hidden", !active);
@@ -1320,12 +1304,6 @@
         storage.set(KEYS.zoom, map.getZoom());
       }
 
-      /*
-       * SATELLITTKART
-       * --------------
-       * World Imagery brukes som eneste bakgrunnskart.
-       * Reference-laget legger stedsnavn og grenser over satellittbildet.
-       */
       const map = L.map("map", {
         center: readSavedCenter(),
         zoom: readSavedZoom(),
@@ -1335,71 +1313,33 @@
         preferCanvas: true
       });
 
-      L.control.zoom({
-        position: "bottomright"
-      }).addTo(map);
+      L.control.zoom({ position: "bottomright" }).addTo(map);
 
       L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        {
-          maxZoom: 19,
-          attribution:
-            "Satellitt: Esri, Maxar, Earthstar Geographics og bidragsytere"
-        }
+        { maxZoom: 19, attribution: "Satellitt: Esri, Maxar, Earthstar Geographics" }
       ).addTo(map);
 
       L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-        {
-          maxZoom: 19,
-          pane: "overlayPane",
-          attribution: "Stedsnavn: Esri"
-        }
+        { maxZoom: 19, pane: "overlayPane", attribution: "Stedsnavn: Esri" }
       ).addTo(map);
 
-      const strikeCanvas = L.canvas({
-        padding: 0.35,
-        tolerance: 8
-      });
-
+      const strikeCanvas = L.canvas({ padding: 0.35, tolerance: 8 });
       const strikeLayer = L.layerGroup().addTo(map);
       const ringLayer = L.layerGroup().addTo(map);
 
       map.on("moveend zoomend", saveView);
 
-      /*
-       * FROST OG UALF
-       * -------------
-       * UALF-feltene vi bruker:
-       *  1: versjon
-       *  2â8: UTC-dato og nanosekunder
-       *  9: breddegrad
-       * 10: lengdegrad
-       * 11: toppstrÃ¸m i kA
-       * 13: antall sensorer
-       * 22: skyindikator, 0 = skyâbakke, 1 = i sky
-       */
       function parseUalf(text) {
         const rows = [];
-
         for (const rawLine of text.split(/\r?\n/)) {
           const line = rawLine.trim();
-
-          if (!line) {
-            continue;
-          }
-
+          if (!line) continue;
           const parts = line.split(/\s+/);
+          if (parts.length < 24) continue;
 
-          if (parts.length < 24) {
-            continue;
-          }
-
-          const hasVersion =
-            parts.length >= 25 &&
-            Number(parts[0]) === 0 &&
-            /^\d{4}$/.test(parts[1]);
-
+          const hasVersion = parts.length >= 25 && Number(parts[0]) === 0 && /^\d{4}$/.test(parts[1]);
           const offset = hasVersion ? 1 : 0;
 
           const year = Number(parts[offset]);
@@ -1415,59 +1355,25 @@
           const sensors = Number(parts[offset + 11]);
           const cloudIndicator = Number(parts[offset + 20]);
 
-          if (
-            !Number.isFinite(year) ||
-            !Number.isFinite(month) ||
-            !Number.isFinite(day) ||
-            !Number.isFinite(lat) ||
-            !Number.isFinite(lon) ||
-            Math.abs(lat) > 90 ||
-            Math.abs(lon) > 180
-          ) {
+          if (!Number.isFinite(year) || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
             continue;
           }
 
-          const timestamp = Date.UTC(
-            year,
-            month - 1,
-            day,
-            hour,
-            minute,
-            second,
-            Math.floor(nanoseconds / 1_000_000)
-          );
-
-          if (!Number.isFinite(timestamp)) {
-            continue;
-          }
-
-          const type = cloudIndicator === 1 ? "ic" : "cg";
+          const timestamp = Date.UTC(year, month - 1, day, hour, minute, second, Math.floor(nanoseconds / 1_000_000));
+          if (!Number.isFinite(timestamp)) continue;
 
           rows.push({
-            id: [
-              timestamp,
-              lat.toFixed(5),
-              lon.toFixed(5),
-              Number.isFinite(peakCurrent) ? peakCurrent : ""
-            ].join(":"),
-            timestamp,
-            lat,
-            lon,
+            id: [timestamp, lat.toFixed(5), lon.toFixed(5), Number.isFinite(peakCurrent) ? peakCurrent : ""].join(":"),
+            timestamp, lat, lon,
             peakCurrent: Number.isFinite(peakCurrent) ? peakCurrent : null,
             sensors: Number.isFinite(sensors) ? sensors : null,
-            type
+            type: cloudIndicator === 1 ? "ic" : "cg"
           });
         }
 
         const unique = new Map();
-
-        for (const strike of rows) {
-          unique.set(strike.id, strike);
-        }
-
-        return [...unique.values()].sort(
-          (a, b) => b.timestamp - a.timestamp
-        );
+        for (const strike of rows) unique.set(strike.id, strike);
+        return [...unique.values()].sort((a, b) => b.timestamp - a.timestamp);
       }
 
       function isoWithoutMilliseconds(date) {
@@ -1483,9 +1389,7 @@
         const north = Math.min(mapBounds.getNorth(), norway.north);
         const east = Math.min(mapBounds.getEast(), norway.east);
 
-        if (south >= north || west >= east) {
-          return null;
-        }
+        if (south >= north || west >= east) return null;
 
         return [
           `${west.toFixed(4)} ${south.toFixed(4)}`,
@@ -1498,119 +1402,75 @@
 
       function buildFrostUrl() {
         const end = new Date();
-        const start = new Date(
-          end.getTime() - CONFIG.requestMinutes * 60_000
-        );
+        const start = new Date(end.getTime() - CONFIG.requestMinutes * 60_000);
         const polygon = currentRequestGeometry();
-
-        if (!polygon) {
-          return null;
-        }
+        if (!polygon) return null;
 
         const parameters = new URLSearchParams({
-          referencetime:
-            `${isoWithoutMilliseconds(start)}/${isoWithoutMilliseconds(end)}`,
+          referencetime: `${isoWithoutMilliseconds(start)}/${isoWithoutMilliseconds(end)}`,
           geometry: `POLYGON((${polygon}))`
         });
-
         return `https://frost.met.no/lightning/v0.ualf?${parameters.toString()}`;
       }
 
       async function fetchWithTimeout(url, options, timeoutMs) {
         state.fetchController?.abort();
         state.fetchController = new AbortController();
-
-        const timeout = window.setTimeout(
-          () => state.fetchController.abort(),
-          timeoutMs
-        );
+        const timeout = window.setTimeout(() => state.fetchController.abort(), timeoutMs);
 
         try {
-          return await fetch(url, {
-            ...options,
-            signal: state.fetchController.signal,
-            cache: "no-store"
-          });
+          return await fetch(url, { ...options, signal: state.fetchController.signal, cache: "no-store" });
         } finally {
           window.clearTimeout(timeout);
         }
       }
 
       async function fetchLightning({ quiet = false } = {}) {
-        if (state.loading) {
-          return;
-        }
+        if (state.loading) return;
 
         if (!state.clientId) {
           state.strikes = [];
           renderStrikes();
-          showMessage(
-            "Lynkartet er ikke konfigurert",
-            "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
-          );
+          showMessage("Lynkartet er ikke konfigurert", "Legg inn en gratis Frost-klient-ID for å hente lynregistreringer.");
           statusMain.textContent = "Mangler Frost-klient-ID";
-          statusSub.textContent = "Trykk Konfigurer for Ã¥ starte.";
+          statusSub.textContent = "Trykk Konfigurer for å starte.";
           return;
         }
 
         if (!navigator.onLine) {
-          showMessage(
-            "Ingen internettforbindelse",
-            "Kartbakgrunnen kan vÃ¦re synlig fra hurtiglageret, men lynregistreringene kan ikke oppdateres."
-          );
+          showMessage("Ingen internettforbindelse", "Kartbakgrunnen kan være synlig fra hurtiglageret, men lynregistreringene kan ikke oppdateres.");
           return;
         }
 
         const url = buildFrostUrl();
-
         if (!url) {
           state.strikes = [];
           renderStrikes();
           hideMessage();
-          statusMain.textContent = "Utenfor dekningsomrÃ¥det";
+          statusMain.textContent = "Utenfor dekningsområdet";
           statusSub.textContent = "Flytt kartet tilbake mot Norge.";
           return;
         }
 
         hideMessage();
-
-        if (!quiet) {
-          setLoading(true);
-        }
+        if (!quiet) setLoading(true);
 
         try {
-          const credentials = btoa(
-            unescape(encodeURIComponent(`${state.clientId}:`))
-          );
-
-          const response = await fetchWithTimeout(
-            url,
-            {
-              headers: {
-                Authorization: `Basic ${credentials}`,
-                Accept: "text/plain"
-              }
-            },
-            CONFIG.fetchTimeoutMs
-          );
+          const credentials = btoa(unescape(encodeURIComponent(`${state.clientId}:`)));
+          const response = await fetchWithTimeout(url, {
+            headers: { Authorization: `Basic ${credentials}`, Accept: "text/plain" }
+          }, CONFIG.fetchTimeoutMs);
 
           if (response.status === 404) {
-            state.strikes = [];
-            state.fetchedAt = new Date();
-            renderStrikes();
-            hideMessage();
-            statusMain.textContent = "Ingen registrerte lyn i kartomrÃ¥det";
+            state.strikes = []; state.fetchedAt = new Date();
+            renderStrikes(); hideMessage();
+            statusMain.textContent = "Ingen registrerte lyn i kartområdet";
             statusSub.textContent = `Kontrollert ${formatClock(state.fetchedAt)}`;
             return;
           }
 
-          if (response.status === 401) {
-            throw new Error("UNAUTHORIZED");
-          }
-
-          if (!response.ok) {
-            throw new Error(`HTTP_${response.status}`);
-          }
+          if (response.status === 401) throw new Error("UNAUTHORIZED");
+          if (!response.ok) throw new Error(`HTTP_${response.status}`);
 
           const text = await response.text();
           state.strikes = parseUalf(text);
@@ -1619,27 +1479,14 @@
           renderStrikes();
         } catch (error) {
           if (error.name === "AbortError") {
-            showMessage(
-              "Tjenesten svarte ikke",
-              "ForespÃ¸rselen tok for lang tid. PrÃ¸v Ã¥ oppdatere pÃ¥ nytt."
-            );
+            showMessage("Tjenesten svarte ikke", "Forespørselen tok for lang tid. Prøv å oppdatere på nytt.");
             statusMain.textContent = "Oppdateringen tok for lang tid";
-            statusSub.textContent = "Trykk oppdateringsknappen.";
           } else if (error.message === "UNAUTHORIZED") {
-            showMessage(
-              "Klient-ID ble avvist",
-              "Kontroller Frost-klient-ID-en i innstillingene."
-            );
+            showMessage("Klient-ID ble avvist", "Kontroller Frost-klient-ID-en i innstillingene.");
             statusMain.textContent = "Ugyldig Frost-klient-ID";
-            statusSub.textContent = "Ãpne innstillinger og kontroller ID-en.";
           } else {
-            showMessage(
-              "Kunne ikke hente lyndata",
-              "Kontroller internettilkoblingen og Frost-klient-ID-en. En nettleser eller vertstjeneste som blokkerer API-kall kan ogsÃ¥ vÃ¦re Ã¥rsaken."
-            );
+            showMessage("Kunne ikke hente lyndata", "Kontroller tilkoblingen. En personvernsutvidelse i nettleseren kan også blokkere API-kall.");
             statusMain.textContent = "Lyndata kunne ikke lastes";
-            statusSub.textContent = "Kartets posisjon og zoom er fortsatt bevart.";
-            console.error(error);
           }
         } finally {
           setLoading(false);
@@ -1649,296 +1496,118 @@
       function markerStyle(strike, age) {
         const isCg = strike.type === "cg";
         const baseColor = isCg ? "#ffbd38" : "#61caff";
-
         let fillColor = baseColor;
         let fillOpacity = 0.72;
         let radius = isCg ? 6 : 5;
 
-        if (age <= 2) {
-          fillColor = "#ffffff";
-          fillOpacity = 0.98;
-          radius += 2;
-        } else if (age <= 10) {
-          fillOpacity = 0.88;
-          radius += 1;
-        } else if (age > 40) {
-          fillOpacity = 0.43;
-        } else if (age > 20) {
-          fillOpacity = 0.58;
-        }
+        if (age <= 2) { fillColor = "#ffffff"; fillOpacity = 0.98; radius += 2; }
+        else if (age <= 10) { fillOpacity = 0.88; radius += 1; }
+        else if (age > 40) fillOpacity = 0.43;
 
         return {
-          renderer: strikeCanvas,
-          radius,
-          color: baseColor,
-          weight: age <= 10 ? 2.4 : 1.6,
-          opacity: 0.95,
-          fillColor,
-          fillOpacity
+          renderer: strikeCanvas, radius, color: baseColor,
+          weight: age <= 10 ? 2.4 : 1.6, opacity: 0.95, fillColor, fillOpacity
         };
       }
 
       function popupHtml(strike) {
-        const typeLabel =
-          strike.type === "cg" ? "Skyâbakke-lyn" : "Lyn i sky";
-
-        const currentText =
-          strike.peakCurrent === null
-            ? "Ikke oppgitt"
-            : `${strike.peakCurrent > 0 ? "+" : ""}${strike.peakCurrent} kA`;
-
-        const sensorText =
-          strike.sensors === null ? "Ikke oppgitt" : String(strike.sensors);
-
+        const typeLabel = strike.type === "cg" ? "Sky–bakke-lyn" : "Lyn i sky";
+        const currentText = strike.peakCurrent === null ? "Ikke oppgitt" : `${strike.peakCurrent > 0 ? "+" : ""}${strike.peakCurrent} kA`;
         return `
           <div class="popup-title">${typeLabel}</div>
           <div class="popup-row">Tid: ${formatStrikeTime(strike.timestamp)}</div>
           <div class="popup-row">Alder: ${describeAge(strike.timestamp)}</div>
-          <div class="popup-row">ToppstrÃ¸m: ${currentText}</div>
-          <div class="popup-row">Sensorer: ${sensorText}</div>
+          <div class="popup-row">Toppstrøm: ${currentText}</div>
         `;
       }
 
       function addAnimatedRing(strike) {
         const icon = L.divIcon({
-          className: "",
-          html: `<div class="strike-ring ${strike.type}"></div>`,
-          iconSize: [18, 18],
-          iconAnchor: [9, 9]
+          className: "", html: `<div class="strike-ring ${strike.type}"></div>`,
+          iconSize: [18, 18], iconAnchor: [9, 9]
         });
-
-        L.marker([strike.lat, strike.lon], {
-          icon,
-          interactive: false,
-          keyboard: false,
-          zIndexOffset: -50
-        }).addTo(ringLayer);
+        L.marker([strike.lat, strike.lon], { icon, interactive: false, keyboard: false, zIndexOffset: -50 }).addTo(ringLayer);
       }
 
       function renderStrikes() {
         strikeLayer.clearLayers();
         ringLayer.clearLayers();
 
-        const cutoffMinutes =
-          state.timeMode === "now"
-            ? CONFIG.nowMinutes
-            : CONFIG.historyMinutes;
+        const cutoffMinutes = state.timeMode === "now" ? CONFIG.nowMinutes : CONFIG.historyMinutes;
+        const visible = state.strikes.filter((strike) => {
+          const age = ageMinutes(strike.timestamp);
+          if (age < -2 || age > cutoffMinutes) return false;
+          if (strike.type === "cg" && !state.showCg) return false;
+          if (strike.type === "ic" && !state.showIc) return false;
+          return true;
+        }).slice(0, CONFIG.maxRenderedStrikes);
 
-        const visible = state.strikes
-          .filter((strike) => {
-            const age = ageMinutes(strike.timestamp);
-
-            if (age < -2 || age > cutoffMinutes) {
-              return false;
-            }
-
-            if (strike.type === "cg" && !state.showCg) {
-              return false;
-            }
-
-            if (strike.type === "ic" && !state.showIc) {
-              return false;
-            }
-
-            return true;
-          })
-          .slice(0, CONFIG.maxRenderedStrikes);
-
-        let cgCount = 0;
-        let icCount = 0;
-        let ringsAdded = 0;
+        let cgCount = 0, icCount = 0, ringsAdded = 0;
 
         for (const strike of visible) {
           const age = ageMinutes(strike.timestamp);
+          if (strike.type === "cg") cgCount++; else icCount++;
 
-          if (strike.type === "cg") {
-            cgCount += 1;
-          } else {
-            icCount += 1;
-          }
-
-          L.circleMarker(
-            [strike.lat, strike.lon],
-            markerStyle(strike, age)
-          )
-            .bindPopup(popupHtml(strike), {
-              maxWidth: 250,
-              closeButton: true
-            })
+          L.circleMarker([strike.lat, strike.lon], markerStyle(strike, age))
+            .bindPopup(popupHtml(strike), { maxWidth: 250, closeButton: true })
             .addTo(strikeLayer);
 
-          if (
-            state.rings &&
-            age <= 5 &&
-            ringsAdded < CONFIG.maxAnimatedRings
-          ) {
+          if (state.rings && age <= 5 && ringsAdded < CONFIG.maxAnimatedRings) {
             addAnimatedRing(strike);
-            ringsAdded += 1;
+            ringsAdded++;
           }
         }
 
-        const periodLabel =
-          state.timeMode === "now" ? "siste 10 min" : "siste 60 min";
-
-        if (!state.clientId) {
-          return;
-        }
-
-        if (visible.length === 0) {
-          statusMain.textContent = `Ingen synlige lyn Â· ${periodLabel}`;
-        } else {
-          statusMain.textContent =
-            `${visible.length} lyn Â· ${cgCount} bakken Â· ${icCount} i sky`;
-        }
-
-        statusSub.textContent = state.fetchedAt
-          ? `Oppdatert ${formatClock(state.fetchedAt)} Â· kartutsnittet beholdes`
-          : "Venter pÃ¥ fÃ¸rste oppdatering â¦";
+        if (!state.clientId) return;
+        const periodLabel = state.timeMode === "now" ? "siste 10 min" : "siste 60 min";
+        statusMain.textContent = visible.length === 0 ? `Ingen synlige lyn · ${periodLabel}` : `${visible.length} lyn · ${cgCount} bakken · ${icCount} i sky`;
+        statusSub.textContent = state.fetchedAt ? `Oppdatert ${formatClock(state.fetchedAt)} · kartutsnittet beholdes` : "Venter på første oppdatering …";
       }
 
       function setTimeMode(mode) {
-        if (mode !== "now" && mode !== "hour") {
-          return;
-        }
-
+        if (mode !== "now" && mode !== "hour") return;
         state.timeMode = mode;
         storage.set(KEYS.timeMode, mode);
         updateControls();
-
-        // Viktig: Kartet lastes ikke pÃ¥ nytt. Bare punktlaget filtreres.
         renderStrikes();
-
-        showToast(
-          mode === "now"
-            ? "Viser lyn fra de siste 10 minuttene"
-            : "Viser lyn fra de siste 60 minuttene"
-        );
+        showToast(mode === "now" ? "Viser lyn fra de siste 10 minuttene" : "Viser lyn fra de siste 60 minuttene");
       }
 
       function toggleType(type) {
-        if (type === "cg") {
-          state.showCg = !state.showCg;
-          storage.set(KEYS.showCg, state.showCg);
-        } else {
-          state.showIc = !state.showIc;
-          storage.set(KEYS.showIc, state.showIc);
-        }
-
-        updateControls();
-        renderStrikes();
+        if (type === "cg") { state.showCg = !state.showCg; storage.set(KEYS.showCg, state.showCg); }
+        else { state.showIc = !state.showIc; storage.set(KEYS.showIc, state.showIc); }
+        updateControls(); renderStrikes();
       }
 
-      function locationIcon() {
-        return L.divIcon({
-          className: "",
-          html: '<div class="position-dot"></div>',
-          iconSize: [18, 18],
-          iconAnchor: [9, 9]
-        });
-      }
-
-      function requestLocation({
-        centerMap = true,
-        announce = true
-      } = {}) {
+      function requestLocation({ centerMap = true, announce = true } = {}) {
         return new Promise((resolve) => {
-          if (!navigator.geolocation) {
-            if (announce) {
-              showToast("Posisjon stÃ¸ttes ikke i denne nettleseren");
-            }
-            resolve(false);
-            return;
-          }
-
-          if (!window.isSecureContext) {
-            if (announce) {
-              showToast("Posisjon krever at siden Ã¥pnes via HTTPS");
-            }
-            resolve(false);
-            return;
+          if (!navigator.geolocation || !window.isSecureContext) {
+            if (announce) showToast("Posisjon krever en sikker tilkobling (HTTPS)");
+            resolve(false); return;
           }
 
           locationBtn.disabled = true;
-
-          if (announce) {
-            showToast("Finner posisjonen din â¦");
-          }
+          if (announce) showToast("Finner posisjonen din …");
 
           navigator.geolocation.getCurrentPosition(
             (position) => {
               const lat = position.coords.latitude;
               const lon = position.coords.longitude;
-              const accuracy = Math.max(
-                15,
-                Number(position.coords.accuracy) || 50
-              );
+              const accuracy = Math.max(15, Number(position.coords.accuracy) || 50);
 
-              if (state.locationMarker) {
-                state.locationMarker.setLatLng([lat, lon]);
-              } else {
-                state.locationMarker = L.marker([lat, lon], {
-                  icon: locationIcon(),
-                  zIndexOffset: 1000,
-                  title: "Din posisjon"
-                })
-                  .bindPopup("Din omtrentlige posisjon")
-                  .addTo(map);
-              }
+              if (state.locationMarker) state.locationMarker.setLatLng([lat, lon]);
+              else state.locationMarker = L.marker([lat, lon], { icon: L.divIcon({ className: "", html: '<div class="position-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Din posisjon" }).bindPopup("Din posisjon").addTo(map);
 
-              if (state.accuracyCircle) {
-                state.accuracyCircle
-                  .setLatLng([lat, lon])
-                  .setRadius(accuracy);
-              } else {
-                state.accuracyCircle = L.circle([lat, lon], {
-                  radius: accuracy,
-                  color: "#5da9ff",
-                  weight: 1,
-                  opacity: 0.75,
-                  fillColor: "#5da9ff",
-                  fillOpacity: 0.12,
-                  interactive: false
-                }).addTo(map);
-              }
+              if (state.accuracyCircle) state.accuracyCircle.setLatLng([lat, lon]).setRadius(accuracy);
+              else state.accuracyCircle = L.circle([lat, lon], { radius: accuracy, color: "#5da9ff", weight: 1, opacity: 0.75, fillColor: "#5da9ff", fillOpacity: 0.12, interactive: false }).addTo(map);
 
-              if (centerMap) {
-                const targetZoom = Math.max(map.getZoom(), 10);
-                map.setView([lat, lon], targetZoom, {
-                  animate: true
-                });
-              }
-
-              saveView();
-              locationBtn.disabled = false;
-
-              if (announce) {
-                showToast("Kartet er sentrert pÃ¥ posisjonen din");
-              }
-
+              if (centerMap) map.setView([lat, lon], Math.max(map.getZoom(), 10), { animate: true });
+              saveView(); locationBtn.disabled = false;
+              if (announce) showToast("Kartet er sentrert på posisjonen din");
               resolve(true);
             },
-            (error) => {
-              locationBtn.disabled = false;
-
-              const messages = {
-                1: "Posisjonstilgang ble ikke tillatt",
-                2: "Telefonen klarte ikke Ã¥ finne posisjonen",
-                3: "PosisjonssÃ¸ket tok for lang tid"
-              };
-
-              if (announce) {
-                showToast(
-                  messages[error.code] || "Klarte ikke Ã¥ hente posisjonen"
-                );
-              }
-
-              resolve(false);
-            },
-            {
-              enableHighAccuracy: true,
-              timeout: 12_000,
-              maximumAge: 60_000
-            }
+            () => { locationBtn.disabled = false; resolve(false); },
+            { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 }
           );
         });
       }
@@ -1958,56 +1627,32 @@
       }
 
       function trapModalFocus(event) {
-        if (
-          !settingsBackdrop.classList.contains("open") ||
-          event.key !== "Tab"
-        ) {
-          return;
-        }
+        if (!settingsBackdrop.classList.contains("open") || event.key !== "Tab") return;
+        const focusable = [...settingsBackdrop.querySelectorAll('button, a[href], input')].filter(el => !el.disabled);
+        if (!focusable.length) return;
 
-        const focusable = [
-          ...settingsBackdrop.querySelectorAll(
-            'button, a[href], input, [tabindex]:not([tabindex="-1"])'
-          )
-        ].filter((element) => !element.disabled);
-
-        if (!focusable.length) {
-          return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (
-          !event.shiftKey &&
-          document.activeElement === last
-        ) {
-          event.preventDefault();
-          first.focus();
-        }
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       }
 
       function saveClientId() {
         const value = clientIdInput.value.trim();
-
-        if (!value) {
-          showToast("Lim inn en Frost-klient-ID fÃ¸rst");
-          clientIdInput.focus();
-          return;
-        }
+        if (!value) { showToast("Lim inn en Frost-klient-ID først"); clientIdInput.focus(); return; }
 
         state.clientId = value;
         storage.set(KEYS.clientId, value);
-        closeSettings();
-        hideMessage();
-        showToast("Klient-ID er lagret pÃ¥ denne enheten");
-        fetchLightning();
+        closeSettings(); hideMessage();
+        showToast("Klient-ID er lagret på denne enheten");
+        
+        requestLocation({ centerMap: true, announce: false }).then(() => {
+          fetchLightning();
+        });
       }
 
       function clearClientId() {
+        if (!confirm("Er du sikker på at du vil slette din lagrede Frost-klient-ID?")) return;
+
         state.clientId = "";
         clientIdInput.value = "";
         storage.remove(KEYS.clientId);
@@ -2015,25 +1660,15 @@
         renderStrikes();
         closeSettings();
 
-        showMessage(
-          "Lynkartet er ikke konfigurert",
-          "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
-        );
-
+        showMessage("Lynkartet er ikke konfigurert", "Legg inn en gratis Frost-klient-ID for å hente lynregistreringer.");
         statusMain.textContent = "Frost-klient-ID er slettet";
-        statusSub.textContent = "Satellittkartet kan fortsatt brukes.";
         showToast("Lagret klient-ID er slettet");
       }
 
       function scheduleAutomaticRefresh() {
         window.clearInterval(state.refreshTimer);
-
         state.refreshTimer = window.setInterval(() => {
-          if (
-            document.visibilityState === "visible" &&
-            navigator.onLine &&
-            state.clientId
-          ) {
+          if (document.visibilityState === "visible" && navigator.onLine && state.clientId) {
             fetchLightning({ quiet: true });
           }
         }, CONFIG.refreshIntervalMs);
@@ -2041,107 +1676,44 @@
 
       nowBtn.addEventListener("click", () => setTimeMode("now"));
       hourBtn.addEventListener("click", () => setTimeMode("hour"));
-
       ringsBtn.addEventListener("click", () => {
-        state.rings = !state.rings;
-        storage.set(KEYS.rings, state.rings);
-        updateControls();
-        renderStrikes();
-
-        showToast(
-          state.rings
-            ? "Lynringene er slÃ¥tt pÃ¥"
-            : "Lynringene er slÃ¥tt av"
-        );
+        state.rings = !state.rings; storage.set(KEYS.rings, state.rings);
+        updateControls(); renderStrikes();
+        showToast(state.rings ? "Lynringene er slått på" : "Lynringene er slått av");
       });
 
       cgFilterBtn.addEventListener("click", () => toggleType("cg"));
       icFilterBtn.addEventListener("click", () => toggleType("ic"));
-
       locationBtn.addEventListener("click", async () => {
-        const found = await requestLocation({
-          centerMap: true,
-          announce: true
-        });
-
-        if (found && state.clientId) {
-          fetchLightning({ quiet: true });
-        }
+        const found = await requestLocation({ centerMap: true, announce: true });
+        if (found && state.clientId) fetchLightning({ quiet: true });
       });
 
-      refreshBtn.addEventListener("click", () => {
-        fetchLightning();
-      });
-
+      refreshBtn.addEventListener("click", () => fetchLightning());
       settingsBtn.addEventListener("click", openSettings);
-      document
-        .getElementById("messageSettingsBtn")
-        .addEventListener("click", openSettings);
-      document
-        .getElementById("messageRetryBtn")
-        .addEventListener("click", () => fetchLightning());
-
+      document.getElementById("messageSettingsBtn").addEventListener("click", openSettings);
+      document.getElementById("messageRetryBtn").addEventListener("click", () => fetchLightning());
       closeSettingsBtn.addEventListener("click", closeSettings);
       saveClientBtn.addEventListener("click", saveClientId);
       clearClientBtn.addEventListener("click", clearClientId);
 
-      clientIdInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter") {
-          saveClientId();
-        }
-      });
-
-      settingsBackdrop.addEventListener("click", (event) => {
-        if (event.target === settingsBackdrop) {
-          closeSettings();
-        }
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (
-          event.key === "Escape" &&
-          settingsBackdrop.classList.contains("open")
-        ) {
-          closeSettings();
-        }
-
-        trapModalFocus(event);
+      clientIdInput.addEventListener("keydown", (e) => { if (e.key === "Enter") saveClientId(); });
+      settingsBackdrop.addEventListener("click", (e) => { if (e.target === settingsBackdrop) closeSettings(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && settingsBackdrop.classList.contains("open")) closeSettings();
+        trapModalFocus(e);
       });
 
       window.addEventListener("online", () => {
-        updateConnectionBadge();
-        showToast("Internettforbindelsen er tilbake");
-
-        if (state.clientId) {
-          fetchLightning({ quiet: true });
-        }
+        updateConnectionBadge(); showToast("Internettforbindelsen er tilbake");
+        if (state.clientId) fetchLightning({ quiet: true });
       });
-
       window.addEventListener("offline", () => {
-        updateConnectionBadge();
-        showToast("Ingen internettforbindelse");
-        statusSub.textContent =
-          "Lynregistreringene kan ikke oppdateres uten internett.";
+        updateConnectionBadge(); showToast("Ingen internettforbindelse");
       });
 
       window.addEventListener("resize", syncViewportHeight);
-      window.visualViewport?.addEventListener(
-        "resize",
-        syncViewportHeight
-      );
-
-      document.addEventListener("visibilitychange", () => {
-        syncViewportHeight();
-
-        if (
-          document.visibilityState === "visible" &&
-          state.clientId &&
-          (!state.fetchedAt ||
-            Date.now() - state.fetchedAt.getTime() > 2 * 60_000)
-        ) {
-          fetchLightning({ quiet: true });
-        }
-      });
+      window.visualViewport?.addEventListener("resize", syncViewportHeight);
 
       async function start() {
         syncViewportHeight();
@@ -2149,25 +1721,13 @@
         updateControls();
         scheduleAutomaticRefresh();
 
-        /*
-         * FÃ¸rste Ã¥pning:
-         * Nettleseren spÃ¸r om posisjon. Etter at brukeren har svart,
-         * Ã¥pnes Frost-oppsettet dersom klient-ID mangler.
-         */
-        await requestLocation({
-          centerMap: true,
-          announce: false
-        });
-
         if (!state.clientId) {
-          showMessage(
-            "Lynkartet er ikke konfigurert",
-            "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
-          );
+          showMessage("Lynkartet er ikke konfigurert", "Legg inn en gratis Frost-klient-ID for å hente lynregistreringer.");
           statusMain.textContent = "Satellittkartet er klart";
-          statusSub.textContent = "Legg inn Frost-klient-ID for Ã¥ vise lyn.";
+          statusSub.textContent = "Legg inn Frost-klient-ID for å vise lyn.";
           window.setTimeout(openSettings, 250);
         } else {
+          await requestLocation({ centerMap: true, announce: false });
           fetchLightning();
         }
       }

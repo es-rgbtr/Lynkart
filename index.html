@@ -119,6 +119,34 @@
       background: #101820;
     }
 
+    /* Eget visuelt posisjonsmerke som legger seg over iFrame */
+    .user-marker {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #3884ff;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 8;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+    }
+    .user-marker-pulse {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(56, 132, 255, 0.25);
+      border-radius: 50%;
+      z-index: 7;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      display: none;
+      animation: userPulse 2s infinite ease-out;
+    }
+    @keyframes userPulse { 0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+
     .loading {
       position: absolute;
       inset: 0;
@@ -246,14 +274,16 @@
     </header>
 
     <nav class="toolbar" aria-label="Kartvalg">
-      <button class="tool active" type="button">🛰️ Satellittkart</button>
       <button class="tool" id="timeFilterBtn" type="button">⏱️ Siste time</button>
-      <button class="tool" id="audioToggleBtn" type="button">🔇 Lyd av</button>
       <button class="tool secondary" id="locateBtn" type="button">◎ Min posisjon</button>
       <button class="tool secondary" id="reloadBtn" type="button">↻ Oppdater</button>
     </nav>
 
-    <section class="map-wrap">
+    <section class="map-wrap" id="mapSection">
+      <!-- Visuelle markører for brukerens posisjon på skjermen -->
+      <div class="user-marker" id="userMarker"></div>
+      <div class="user-marker-pulse" id="userPulse"></div>
+
       <div class="loading" id="loading">
         <div>
           <div class="spinner"></div>
@@ -268,7 +298,7 @@
     </section>
 
     <footer class="statusbar">
-      <div class="status-text"><strong>Farger:</strong> hvitt = nyest, mørkere rødt = eldre</div>
+      <div class="status-text"><strong>Bølger:</strong> sirkler illustrerer lydbølger i spredning</div>
       <button class="info-btn" id="infoBtn" type="button">Info</button>
     </footer>
   </main>
@@ -277,10 +307,9 @@
     <div class="sheet">
       <div class="handle"></div>
       <h2 id="infoTitle">Om lynkartet</h2>
-      <p>Kartet bruker sanntidsregistreringer fra det frivillige Blitzortung-nettverket. Det er låst til satellittvisning og bruker kartets egne systemer for nøyaktig lyd og sirkelvarsling.</p>
-      <p class="note"><strong>Sky–bakke eller sky–sky:</strong> Den åpne kartkilden klassifiserer ikke hvert lyn pålitelig som sky–bakke (CG) eller sky–sky (IC). Derfor vises ikke et slikt filter her.</p>
-      <p class="warning"><strong>Viktig:</strong> Kartet er veiledende. Ikke bruk det alene til sikkerhetskritiske avgjørelser for mennesker, båter, luftfart eller utstyr.</p>
-      <p>På iPhone kan siden legges på Hjem-skjermen: åpne Del-menyen i Safari og velg «Legg til på Hjem-skjermen».</p>
+      <p>Kartet henter direkte satellittdata og sanntidsregistreringer fra det frivillige Blitzortung-nettverket.</p>
+      <p class="note"><strong>Lydbølger:</strong> Hvert lyn genererer en animert sirkel på kartet som sprer seg utover. Dette illustrerer lydbølgenes (tordenens) faktiske bevegelse i sanntid.</p>
+      <p class="warning"><strong>Viktig:</strong> Kartet er veiledende. Ikke bruk det alene til sikkerhetskritiske avgjørelser.</p>
       <button class="close" id="closeSheet" type="button">Lukk</button>
     </div>
   </div>
@@ -296,15 +325,16 @@
       const closeSheetBtn = document.getElementById('closeSheet');
       const backdrop = document.getElementById('sheetBackdrop');
       const timeFilterBtn = document.getElementById('timeFilterBtn');
-      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const userMarker = document.getElementById('userMarker');
+      const userPulse = document.getElementById('userPulse');
+      const mapSection = document.getElementById('mapSection');
 
       const state = {
-        style: 1, 
+        style: 1, // Fastlåst til 1 for Satellitt
         zoom: Number(localStorage.getItem('lynkart-zoom') || 7),
         lat: Number(localStorage.getItem('lynkart-lat') || 59.02),
         lon: Number(localStorage.getItem('lynkart-lon') || 10.03),
-        lastHourOnly: localStorage.getItem('lynkart-lasthour') === 'true',
-        audioEnabled: localStorage.getItem('lynkart-audio') === 'true'
+        lastHourOnly: localStorage.getItem('lynkart-lasthour') === 'true'
       };
 
       function showToast(message) {
@@ -316,7 +346,6 @@
 
       function mapUrl() {
         const rangeValue = state.lastHourOnly ? '1' : '6';
-        const audioParam = state.audioEnabled ? '1' : '0';
         
         const params = new URLSearchParams({
           interactive: '1',
@@ -327,33 +356,44 @@
           InfoDiv: '0',
           Cookies: '0',
           MenuButtonDiv: '0',
-          MapStyle: String(state.style),
+          MapStyle: String(state.style), 
+          MapType: '1', // Tvinger frem ekte satellittlag på klientsiden
           LightningCheckboxChecked: '1',
           LightningRangeValue: rangeValue,
           CourseCheckboxChecked: '0',
           CountingCheckboxChecked: '0',
-          CirclesCheckboxChecked: '1', // Vis ekte nærhetssirkler rundt posisjon
+          CirclesCheckboxChecked: '1', // AKTIVERER VISUELLE LYDBØLGER UT FRA LYNENE
           LinksCheckboxChecked: '0',
           DetectorsCheckboxChecked: '0',
           CoverageCheckboxChecked: '0',
           DayNightCheckboxChecked: '0',
-          AudioCheckboxChecked: audioParam // La kartet selv styre ekte tordenlyder
+          AudioCheckboxChecked: '0' // Fjernet helt
         });
-        return `https://map.blitzortung.org/index.php?${params.toString()}#${state.zoom}/${state.lat.toFixed(5)}/${state.lon.toFixed(5)}`;
+        return `https://map.blitzortung.org/index.php?${params.toString()}#${state.zoom}/${state.lat.toFixed(4)}/${state.lon.toFixed(4)}`;
       }
 
       function updateUIControls() {
         timeFilterBtn.classList.toggle('active', state.lastHourOnly);
         timeFilterBtn.innerHTML = state.lastHourOnly ? '⏱️ Kun siste time' : '⏱️ Siste time';
-
-        audioToggleBtn.classList.toggle('active', state.audioEnabled);
-        audioToggleBtn.innerHTML = state.audioEnabled ? '🔊 Lyd på' : '🔇 Lyd av';
+        updateMarkerPosition();
       }
 
       function loadMap() {
         loading.classList.remove('hidden');
         updateUIControls();
         mapFrame.src = mapUrl();
+      }
+
+      // Plasserer den blå GPS-markøren midt på skjermen når kartet sentreres over brukeren
+      function updateMarkerPosition() {
+        if (localStorage.getItem('lynkart-has-gps') === 'true') {
+          userMarker.style.display = 'block';
+          userPulse.style.display = 'block';
+          userMarker.style.top = '50%';
+          userMarker.style.left = '50%';
+          userPulse.style.top = '50%';
+          userPulse.style.left = '50%';
+        }
       }
 
       mapFrame.addEventListener('load', () => {
@@ -365,13 +405,6 @@
         localStorage.setItem('lynkart-lasthour', String(state.lastHourOnly));
         loadMap();
         showToast(state.lastHourOnly ? 'Viser kun lyn fra siste time' : 'Viser lyn opptil 6 timer tilbake');
-      });
-
-      audioToggleBtn.addEventListener('click', () => {
-        state.audioEnabled = !state.audioEnabled;
-        localStorage.setItem('lynkart-audio', String(state.audioEnabled));
-        loadMap();
-        showToast(state.audioEnabled ? 'Ekte tordenlyder aktivert i kartet' : 'Lyd deaktivert');
       });
 
       document.getElementById('reloadBtn').addEventListener('click', () => {
@@ -390,20 +423,18 @@
           pos => {
             state.lat = pos.coords.latitude;
             state.lon = pos.coords.longitude;
-            state.zoom = 9;
+            state.zoom = 10; // Zoomer litt tettere inn på din posisjon
             localStorage.setItem('lynkart-lat', String(state.lat));
             localStorage.setItem('lynkart-lon', String(state.lon));
             localStorage.setItem('lynkart-zoom', String(state.zoom));
+            localStorage.setItem('lynkart-has-gps', 'true');
             loadMap();
-            showToast('Sentrert. Tillat posisjon i kartet for sirkel-varsling.');
+            showToast('Kartet er sentrert på din posisjon');
           },
           err => {
-            const msg = err.code === 1
-              ? 'Gi nettleseren tilgang til posisjon for å bruke denne knappen'
-              : 'Klarte ikke å hente posisjonen';
-            showToast(msg);
+            showToast('Klarte ikke å hente posisjon. Sjekk telefonens innstillinger.');
           },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 120000 }
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
         );
       });
 

@@ -1,1102 +1,4 @@
-<!doctype html>
-<html lang="no">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="color-scheme" content="dark">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Lynkart">
-  <meta name="description" content="Satellittkart med registrerte lynnedslag over Norge.">
-  <title>Lynkart Norge</title>
-
-  <!-- Leaflet: kartmotoren -->
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07111f;
-      --panel: rgba(7, 17, 31, 0.94);
-      --panel-solid: #0d1b2b;
-      --panel-2: #112238;
-      --line: rgba(255, 255, 255, 0.14);
-      --text: #f5f8fc;
-      --muted: #a9b7c9;
-      --accent: #ffd84d;
-      --green: #62e3a2;
-      --cg: #ffbd38;
-      --ic: #61caff;
-      --danger: #ff7b7b;
-      --focus: #9bd2ff;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-right: env(safe-area-inset-right, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-      --safe-left: env(safe-area-inset-left, 0px);
-      --app-height: 100dvh;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: var(--bg);
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "SF Pro Display",
-        "Segoe UI",
-        Roboto,
-        Helvetica,
-        Arial,
-        sans-serif;
-    }
-
-    body {
-      min-height: -webkit-fill-available;
-      overscroll-behavior: none;
-    }
-
-    button,
-    input {
-      font: inherit;
-    }
-
-    button {
-      border: 0;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    button:focus-visible,
-    input:focus-visible,
-    a:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    svg {
-      display: block;
-    }
-
-    .app {
-      width: 100%;
-      height: var(--app-height);
-      min-height: 100%;
-      display: grid;
-      grid-template-rows: auto auto minmax(0, 1fr) auto;
-      background: var(--bg);
-    }
-
-    .topbar {
-      padding:
-        calc(9px + var(--safe-top))
-        calc(13px + var(--safe-right))
-        9px
-        calc(13px + var(--safe-left));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid var(--line);
-      background: linear-gradient(180deg, rgba(7, 17, 31, 0.99), rgba(7, 17, 31, 0.94));
-      z-index: 800;
-    }
-
-    .brand {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      flex: 0 0 auto;
-      width: 31px;
-      height: 31px;
-      color: var(--accent);
-    }
-
-    .brand-copy {
-      min-width: 0;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 20px;
-      line-height: 1.05;
-      letter-spacing: -0.025em;
-    }
-
-    .subtitle {
-      max-width: 270px;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 12px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .top-actions {
-      flex: 0 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .live-badge {
-      min-height: 34px;
-      padding: 7px 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid rgba(98, 227, 162, 0.32);
-      border-radius: 999px;
-      background: rgba(98, 227, 162, 0.11);
-      color: #b3f6d4;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-
-    .live-badge.offline {
-      border-color: rgba(255, 123, 123, 0.35);
-      background: rgba(255, 123, 123, 0.1);
-      color: #ffc3c3;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 0 0 rgba(98, 227, 162, 0.5);
-      animation: livePulse 1.8s infinite;
-    }
-
-    .offline .live-dot {
-      background: var(--danger);
-      animation: none;
-      box-shadow: none;
-    }
-
-    @keyframes livePulse {
-      70% {
-        box-shadow: 0 0 0 7px rgba(98, 227, 162, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(98, 227, 162, 0);
-      }
-    }
-
-    .icon-button {
-      width: 38px;
-      height: 38px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.055);
-      color: var(--text);
-    }
-
-    .icon-button svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .controls {
-      padding:
-        8px
-        calc(10px + var(--safe-right))
-        8px
-        calc(10px + var(--safe-left));
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 42px 42px 42px;
-      gap: 7px;
-      border-bottom: 1px solid var(--line);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      z-index: 790;
-    }
-
-    .segmented {
-      min-width: 0;
-      padding: 3px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .segment {
-      min-width: 0;
-      min-height: 40px;
-      padding: 8px 7px;
-      border-radius: 9px;
-      background: transparent;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 790;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .segment[aria-pressed="true"] {
-      background: var(--accent);
-      color: #171300;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    }
-
-    .control-button {
-      width: 42px;
-      height: 46px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    .control-button svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .control-button[aria-pressed="true"] {
-      border-color: rgba(255, 216, 77, 0.5);
-      background: rgba(255, 216, 77, 0.14);
-      color: var(--accent);
-    }
-
-    .control-button:active,
-    .segment:active,
-    .icon-button:active {
-      transform: scale(0.97);
-    }
-
-    .control-button:disabled {
-      opacity: 0.5;
-      cursor: default;
-    }
-
-    .map-wrap {
-      position: relative;
-      min-height: 0;
-      overflow: hidden;
-      background: #0a1320;
-      isolation: isolate;
-    }
-
-    #map {
-      position: absolute;
-      inset: 0;
-      background: #0a1320;
-    }
-
-    .map-shade {
-      position: absolute;
-      inset: 0;
-      z-index: 420;
-      pointer-events: none;
-      background: rgba(4, 11, 20, 0.08);
-    }
-
-    .legend {
-      position: absolute;
-      left: calc(10px + var(--safe-left));
-      bottom: 12px;
-      z-index: 700;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      pointer-events: auto;
-    }
-
-    .legend-chip {
-      min-height: 34px;
-      padding: 7px 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 10px;
-      background: rgba(7, 17, 31, 0.88);
-      color: var(--text);
-      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      font-size: 11px;
-      font-weight: 760;
-    }
-
-    .legend-chip[aria-pressed="false"] {
-      opacity: 0.46;
-      text-decoration: line-through;
-    }
-
-    .legend-dot {
-      width: 11px;
-      height: 11px;
-      border: 2px solid rgba(255, 255, 255, 0.92);
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
-    }
-
-    .legend-dot.cg {
-      background: var(--cg);
-    }
-
-    .legend-dot.ic {
-      background: var(--ic);
-    }
-
-    .loading-panel,
-    .message-panel {
-      position: absolute;
-      inset: 0;
-      z-index: 760;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: rgba(7, 17, 31, 0.76);
-      backdrop-filter: blur(7px);
-      -webkit-backdrop-filter: blur(7px);
-      transition: opacity 0.2s ease, visibility 0.2s ease;
-    }
-
-    .loading-panel.hidden,
-    .message-panel[hidden] {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loading-box,
-    .message-box {
-      width: min(355px, 100%);
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 17px;
-      background: rgba(13, 27, 43, 0.96);
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
-      text-align: center;
-    }
-
-    .spinner {
-      width: 35px;
-      height: 35px;
-      margin: 0 auto 12px;
-      border: 3px solid rgba(255, 255, 255, 0.15);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .loading-box p,
-    .message-box p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .message-box h2 {
-      margin: 0 0 8px;
-      font-size: 19px;
-    }
-
-    .message-icon {
-      width: 40px;
-      height: 40px;
-      margin: 0 auto 11px;
-      color: var(--accent);
-    }
-
-    .message-actions {
-      margin-top: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .message-actions button {
-      min-height: 43px;
-      padding: 10px;
-      border-radius: 11px;
-      font-weight: 800;
-    }
-
-    .primary-button {
-      background: var(--accent);
-      color: #171300;
-    }
-
-    .secondary-button {
-      border: 1px solid var(--line);
-      background: var(--panel-2);
-      color: var(--text);
-    }
-
-    .statusbar {
-      min-height: calc(52px + var(--safe-bottom));
-      padding:
-        8px
-        calc(12px + var(--safe-right))
-        calc(8px + var(--safe-bottom))
-        calc(12px + var(--safe-left));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-top: 1px solid var(--line);
-      background: var(--panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      z-index: 800;
-    }
-
-    .status-copy {
-      min-width: 0;
-    }
-
-    .status-main {
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 790;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .status-sub {
-      margin-top: 3px;
-      color: var(--muted);
-      font-size: 11px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(67px + var(--safe-bottom));
-      z-index: 1200;
-      max-width: calc(100% - 28px);
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(13, 27, 43, 0.98);
-      color: var(--text);
-      box-shadow: 0 13px 34px rgba(0, 0, 0, 0.38);
-      font-size: 13px;
-      text-align: center;
-      opacity: 0;
-      transform: translate(-50%, 18px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 1500;
-      display: none;
-      align-items: flex-end;
-      background: rgba(0, 0, 0, 0.58);
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .sheet {
-      width: 100%;
-      max-height: 88dvh;
-      padding:
-        12px
-        calc(18px + var(--safe-right))
-        calc(20px + var(--safe-bottom))
-        calc(18px + var(--safe-left));
-      overflow: auto;
-      overscroll-behavior: contain;
-      border-top: 1px solid var(--line);
-      border-radius: 21px 21px 0 0;
-      background: var(--panel-solid);
-      box-shadow: 0 -18px 55px rgba(0, 0, 0, 0.48);
-      animation: sheetIn 0.2s ease-out;
-    }
-
-    @keyframes sheetIn {
-      from {
-        opacity: 0.7;
-        transform: translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .sheet-handle {
-      width: 42px;
-      height: 5px;
-      margin: 0 auto 15px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .sheet h2 {
-      margin: 0 0 8px;
-      font-size: 21px;
-    }
-
-    .sheet h3 {
-      margin: 18px 0 7px;
-      font-size: 15px;
-    }
-
-    .sheet p {
-      margin: 0 0 12px;
-      color: #c5d1df;
-      font-size: 14px;
-      line-height: 1.48;
-    }
-
-    .setup-card,
-    .notice,
-    .warning {
-      padding: 13px;
-      border-radius: 13px;
-    }
-
-    .setup-card {
-      margin: 13px 0;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .notice {
-      border: 1px solid rgba(255, 216, 77, 0.24);
-      background: rgba(255, 216, 77, 0.075);
-    }
-
-    .warning {
-      border: 1px solid rgba(255, 123, 123, 0.25);
-      background: rgba(255, 123, 123, 0.075);
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 7px;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 780;
-    }
-
-    .client-input {
-      width: 100%;
-      min-height: 46px;
-      padding: 11px 12px;
-      border: 1px solid rgba(255, 255, 255, 0.19);
-      border-radius: 11px;
-      background: #091625;
-      color: var(--text);
-      font-size: 16px;
-      appearance: none;
-      -webkit-appearance: none;
-    }
-
-    .client-input::placeholder {
-      color: #718197;
-    }
-
-    .field-help {
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.4;
-    }
-
-    .external-link {
-      color: #9bd2ff;
-      font-weight: 760;
-      text-underline-offset: 3px;
-    }
-
-    .sheet-actions {
-      margin-top: 13px;
-      display: grid;
-      gap: 8px;
-    }
-
-    .sheet-actions.two {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .sheet-actions button {
-      min-height: 46px;
-      padding: 11px;
-      border-radius: 12px;
-      font-weight: 830;
-    }
-
-    .text-button {
-      margin-top: 20px;
-      padding: 8px 0;
-      width: 100%;
-      background: transparent;
-      color: #ffabab;
-      font-size: 13px;
-      font-weight: 750;
-      text-align: center;
-    }
-
-    /* Leaflet-tilpasninger */
-    .leaflet-container {
-      font-family: inherit;
-    }
-
-    .leaflet-control-zoom {
-      margin-right: calc(10px + var(--safe-right)) !important;
-      margin-bottom: 12px !important;
-      border: 0 !important;
-      border-radius: 11px !important;
-      overflow: hidden;
-      box-shadow: 0 7px 21px rgba(0, 0, 0, 0.3) !important;
-    }
-
-    .leaflet-control-zoom a {
-      width: 42px !important;
-      height: 42px !important;
-      line-height: 40px !important;
-      border: 0 !important;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.16) !important;
-      background: rgba(250, 252, 255, 0.94) !important;
-      color: #17202b !important;
-      font-size: 25px !important;
-    }
-
-    .leaflet-control-attribution {
-      max-width: 68vw;
-      padding: 2px 5px !important;
-      background: rgba(7, 17, 31, 0.68) !important;
-      color: rgba(255, 255, 255, 0.72) !important;
-      font-size: 8px !important;
-    }
-
-    .leaflet-control-attribution a {
-      color: #cbe8ff !important;
-    }
-
-    .leaflet-popup-content-wrapper,
-    .leaflet-popup-tip {
-      background: #0d1b2b;
-      color: var(--text);
-    }
-
-    .leaflet-popup-content-wrapper {
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      box-shadow: 0 13px 35px rgba(0, 0, 0, 0.45);
-    }
-
-    .leaflet-popup-content {
-      margin: 12px 14px;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-
-    .popup-title {
-      margin-bottom: 5px;
-      font-weight: 850;
-    }
-
-    .popup-row {
-      color: #c4d1df;
-    }
-
-    .position-dot {
-      position: relative;
-      width: 18px;
-      height: 18px;
-      border: 3px solid #fff;
-      border-radius: 50%;
-      background: #308dff;
-      box-shadow: 0 2px 9px rgba(0, 0, 0, 0.42);
-    }
-
-    .position-dot::after {
-      content: "";
-      position: absolute;
-      inset: -9px;
-      border: 2px solid rgba(93, 169, 255, 0.55);
-      border-radius: 50%;
-      animation: positionPulse 2s infinite;
-    }
-
-    @keyframes positionPulse {
-      0% {
-        opacity: 0.8;
-        transform: scale(0.65);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.35);
-      }
-    }
-
-    .strike-ring {
-      width: 18px;
-      height: 18px;
-      border: 2px solid currentColor;
-      border-radius: 50%;
-      opacity: 0;
-      transform: scale(0.25);
-      animation: strikeRing 2.4s ease-out infinite;
-      filter: drop-shadow(0 0 4px currentColor);
-    }
-
-    .strike-ring.cg {
-      color: var(--cg);
-    }
-
-    .strike-ring.ic {
-      color: var(--ic);
-    }
-
-    @keyframes strikeRing {
-      0% {
-        opacity: 0.95;
-        transform: scale(0.25);
-      }
-      75% {
-        opacity: 0.25;
-      }
-      100% {
-        opacity: 0;
-        transform: scale(3.4);
-      }
-    }
-
-    @media (max-width: 370px) {
-      .subtitle {
-        max-width: 170px;
-      }
-
-      .live-badge {
-        padding-inline: 6px;
-        font-size: 11px;
-      }
-
-      .controls {
-        grid-template-columns: minmax(0, 1fr) 38px 38px 38px;
-        gap: 5px;
-        padding-inline: 6px;
-      }
-
-      .control-button {
-        width: 38px;
-        height: 42px;
-      }
-
-      .segment {
-        font-size: 11px;
-        padding: 6px 4px;
-      }
-    }
-
-    @media (min-width: 800px) {
-      .app {
-        max-width: 1100px;
-        margin: 0 auto;
-        border-right: 1px solid var(--line);
-        border-left: 1px solid var(--line);
-      }
-
-      .sheet {
-        max-width: 720px;
-        margin: 0 auto;
-        border-right: 1px solid var(--line);
-        border-left: 1px solid var(--line);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <main class="app" id="app">
-    <header class="topbar">
-      <div class="brand">
-        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
-          <path
-            d="M18.2 2.5 7.4 17h7.1l-2.3 12.5L25 13.2h-7.2l.4-10.7Z"
-            fill="currentColor"
-            stroke="#fff"
-            stroke-width="1.1"
-            stroke-linejoin="round"/>
-        </svg>
-
-        <div class="brand-copy">
-          <h1>Lynkart</h1>
-          <div class="subtitle">Satellittkart over registrerte lyn i Norge</div>
-        </div>
-      </div>
-
-      <div class="top-actions">
-        <div class="live-badge" id="connectionBadge" aria-live="polite">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span id="connectionText">LIVE</span>
-        </div>
-
-        <button
-          class="icon-button"
-          id="settingsBtn"
-          type="button"
-          aria-label="Innstillinger og informasjon"
-          aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-            <path d="M12 10.7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="12" cy="7.3" r="1.2" fill="currentColor"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <nav class="controls" aria-label="Kartkontroller">
-      <div class="segmented" role="group" aria-label="Tidsperiode">
-        <button class="segment" id="nowBtn" type="button" aria-pressed="true">
-          Nå · 10 min
-        </button>
-        <button class="segment" id="hourBtn" type="button" aria-pressed="false">
-          Siste 60 min
-        </button>
-      </div>
-
-      <button
-        class="control-button"
-        id="locationBtn"
-        type="button"
-        aria-label="Finn min posisjon"
-        title="Min posisjon">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </button>
-
-      <button
-        class="control-button"
-        id="ringsBtn"
-        type="button"
-        aria-label="Slå lynringer av eller på"
-        aria-pressed="true"
-        title="Lynringer">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="3" fill="currentColor"/>
-          <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/>
-          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
-        </svg>
-      </button>
-
-      <button
-        class="control-button"
-        id="refreshBtn"
-        type="button"
-        aria-label="Oppdater lynregistreringene"
-        title="Oppdater">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M19.2 8.2A8 8 0 1 0 20 14"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M19.2 3.8v4.7h-4.7"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </nav>
-
-    <section class="map-wrap" aria-label="Lynkart">
-      <div id="map"></div>
-      <div class="map-shade" aria-hidden="true"></div>
-
-      <div class="legend" aria-label="Lyntyper">
-        <button class="legend-chip" id="cgFilterBtn" type="button" aria-pressed="true">
-          <span class="legend-dot cg" aria-hidden="true"></span>
-          Sky–bakke
-        </button>
-        <button class="legend-chip" id="icFilterBtn" type="button" aria-pressed="true">
-          <span class="legend-dot ic" aria-hidden="true"></span>
-          I sky
-        </button>
-      </div>
-
-      <div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite">
-        <div class="loading-box">
-          <div class="spinner" aria-hidden="true"></div>
-          <p id="loadingText">Henter lynregistreringer …</p>
-        </div>
-      </div>
-
-      <div class="message-panel" id="messagePanel" hidden>
-        <div class="message-box">
-          <svg class="message-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <path
-              d="M18.2 2.5 7.4 17h7.1l-2.3 12.5L25 13.2h-7.2l.4-10.7Z"
-              fill="currentColor"
-              stroke="#fff"
-              stroke-width="1.1"
-              stroke-linejoin="round"/>
-          </svg>
-          <h2 id="messageTitle">Lynkartet er ikke konfigurert</h2>
-          <p id="messageText">Legg inn en Frost-klient-ID for å hente lynregistreringer.</p>
-          <div class="message-actions">
-            <button class="primary-button" id="messageSettingsBtn" type="button">
-              Konfigurer
-            </button>
-            <button class="secondary-button" id="messageRetryBtn" type="button">
-              Prøv igjen
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="statusbar">
-      <div class="status-copy" aria-live="polite">
-        <div class="status-main" id="statusMain">Gjør kartet klart …</div>
-        <div class="status-sub" id="statusSub">Kartutsnitt og zoom lagres automatisk.</div>
-      </div>
-    </footer>
-  </main>
-
-  <div
-    class="modal-backdrop"
-    id="settingsBackdrop"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="settingsTitle"
-    aria-hidden="true">
-
-    <article class="sheet">
-      <div class="sheet-handle" aria-hidden="true"></div>
-
-      <h2 id="settingsTitle">Innstillinger</h2>
-      <p>
-        Kartet bruker MET Norges Frost-tjeneste for lynregistreringer.
-        Du trenger en gratis klient-ID. Den lagres bare lokalt i nettleseren på denne enheten.
-      </p>
-
-      <div class="setup-card">
-        <label class="field-label" for="clientIdInput">Frost klient-ID</label>
-        <input
-          class="client-input"
-          id="clientIdInput"
-          type="text"
-          inputmode="text"
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck="false"
-          placeholder="Lim inn klient-ID her">
-
-        <div class="field-help">
-          Opprett bruker og klient-ID hos
-          <a
-            class="external-link"
-            href="https://frost.met.no/auth/requestCredentials.html"
-            target="_blank"
-            rel="noopener noreferrer">Frost / MET Norge</a>.
-          Klienthemmeligheten skal ikke legges inn her.
-        </div>
-
-        <div class="sheet-actions two">
-          <button class="primary-button" id="saveClientBtn" type="button">
-            Lagre og start
-          </button>
-          <button class="secondary-button" id="closeSettingsBtn" type="button">
-            Lukk
-          </button>
-        </div>
-
-        <button class="text-button" id="clearClientBtn" type="button">
-          Slett lagret klient-ID
-        </button>
-      </div>
-
-      <h3>Slik fungerer visningen</h3>
-      <p>
-        <strong>Nå · 10 min</strong> viser registreringene fra de siste ti minuttene.
-        <strong>Siste 60 min</strong> viser hele den siste timen.
-        Bytte mellom periodene endrer bare punktene – kartets posisjon og zoom beholdes.
-      </p>
-
-      <p class="notice">
-        <strong>Lyntyper:</strong> Gult viser sky–bakke-lyn. Blått viser lyn registrert i sky.
-        Trykk på forklaringene nederst i kartet for å skjule eller vise en type.
-      </p>
-
-      <p>
-        Lynringene er en visuell animasjon rundt de nyeste registreringene.
-        De viser ikke en nøyaktig lydbølge eller tordenfront.
-      </p>
-
-      <p class="warning">
-        <strong>Sikkerhet:</strong> Data kan være forsinket, ufullstendig eller feilplassert.
-        Kartet skal ikke brukes alene for å beskytte mennesker, båter, luftfart eller utstyr.
-      </p>
-
-      <p>
-        Posisjon fungerer når siden ligger på en sikker HTTPS-adresse, for eksempel GitHub Pages.
-        Første gang siden åpnes, ber den om tilgang til posisjonen din.
-      </p>
-    </article>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
-  <script>
+<script>
     (() => {
       "use strict";
 
@@ -1155,12 +57,8 @@
       function readSavedCenter() {
         try {
           const parsed = JSON.parse(storage.get(KEYS.center, "null"));
-          if (
-            Array.isArray(parsed) &&
-            parsed.length === 2 &&
-            Number.isFinite(parsed[0]) &&
-            Number.isFinite(parsed[1])
-          ) {
+          if (Array.isArray(parsed) && parsed.length === 2 &&
+              Number.isFinite(parsed[0]) && Number.isFinite(parsed[1])) {
             return parsed;
           }
         } catch {}
@@ -1169,9 +67,7 @@
 
       function readSavedZoom() {
         const zoom = Number(storage.get(KEYS.zoom, CONFIG.defaultZoom));
-        return Number.isFinite(zoom) && zoom >= 3 && zoom <= 19
-          ? zoom
-          : CONFIG.defaultZoom;
+        return Number.isFinite(zoom) && zoom >= 3 && zoom <= 19 ? zoom : CONFIG.defaultZoom;
       }
 
       const savedMode = storage.get(KEYS.timeMode, "now");
@@ -1190,9 +86,11 @@
         refreshTimer: null,
         fetchController: null,
         toastTimer: null,
-        lastFocusedElement: null
+        lastFocusedElement: null,
+        renderTimeout: null
       };
 
+      // DOM-referanser
       const app = document.getElementById("app");
       const connectionBadge = document.getElementById("connectionBadge");
       const connectionText = document.getElementById("connectionText");
@@ -1220,34 +118,23 @@
 
       function syncViewportHeight() {
         const height = window.visualViewport?.height || window.innerHeight;
-        document.documentElement.style.setProperty(
-          "--app-height",
-          `${Math.round(height)}px`
-        );
+        document.documentElement.style.setProperty("--app-height", `${Math.round(height)}px`);
       }
 
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add("show");
         window.clearTimeout(state.toastTimer);
-        state.toastTimer = window.setTimeout(
-          () => toast.classList.remove("show"),
-          2800
-        );
+        state.toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
       }
 
       function formatClock(date = new Date()) {
-        return new Intl.DateTimeFormat("nb-NO", {
-          hour: "2-digit",
-          minute: "2-digit"
-        }).format(date);
+        return new Intl.DateTimeFormat("nb-NO", { hour: "2-digit", minute: "2-digit" }).format(date);
       }
 
       function formatStrikeTime(timestamp) {
         return new Intl.DateTimeFormat("nb-NO", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
+          hour: "2-digit", minute: "2-digit", second: "2-digit"
         }).format(new Date(timestamp));
       }
 
@@ -1257,18 +144,14 @@
 
       function describeAge(timestamp) {
         const minutes = ageMinutes(timestamp);
-        if (minutes < 1) return "under ett minutt siden";
-        return `${Math.round(minutes)} min siden`;
+        return minutes < 1 ? "under ett minutt siden" : `${Math.round(minutes)} min siden`;
       }
 
       function updateConnectionBadge() {
         const online = navigator.onLine;
         connectionBadge.classList.toggle("offline", !online);
         connectionText.textContent = online ? "LIVE" : "AV";
-        connectionBadge.setAttribute(
-          "aria-label",
-          online ? "Internettforbindelse aktiv" : "Ingen internettforbindelse"
-        );
+        connectionBadge.setAttribute("aria-label", online ? "Internettforbindelse aktiv" : "Ingen internettforbindelse");
       }
 
       function setLoading(active, text = "Henter lynregistreringer …") {
@@ -1315,15 +198,16 @@
 
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
-      L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom: 19, attribution: "Satellitt: Esri, Maxar, Earthstar Geographics" }
-      ).addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        attribution: "Satellitt: Esri, Maxar, Earthstar Geographics"
+      }).addTo(map);
 
-      L.tileLayer(
-        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom: 19, pane: "overlayPane", attribution: "Stedsnavn: Esri" }
-      ).addTo(map);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", {
+        maxZoom: 19,
+        pane: "overlayPane",
+        attribution: "Stedsnavn: Esri"
+      }).addTo(map);
 
       const strikeCanvas = L.canvas({ padding: 0.35, tolerance: 8 });
       const strikeLayer = L.layerGroup().addTo(map);
@@ -1355,15 +239,13 @@
           const sensors = Number(parts[offset + 11]);
           const cloudIndicator = Number(parts[offset + 20]);
 
-          if (!Number.isFinite(year) || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
-            continue;
-          }
+          if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
 
           const timestamp = Date.UTC(year, month - 1, day, hour, minute, second, Math.floor(nanoseconds / 1_000_000));
           if (!Number.isFinite(timestamp)) continue;
 
           rows.push({
-            id: [timestamp, lat.toFixed(5), lon.toFixed(5), Number.isFinite(peakCurrent) ? peakCurrent : ""].join(":"),
+            id: [timestamp, lat.toFixed(5), lon.toFixed(5), peakCurrent || ""].join(":"),
             timestamp, lat, lon,
             peakCurrent: Number.isFinite(peakCurrent) ? peakCurrent : null,
             sensors: Number.isFinite(sensors) ? sensors : null,
@@ -1383,7 +265,6 @@
       function currentRequestGeometry() {
         const mapBounds = map.getBounds().pad(0.35);
         const norway = CONFIG.norwayBounds;
-
         const south = Math.max(mapBounds.getSouth(), norway.south);
         const west = Math.max(mapBounds.getWest(), norway.west);
         const north = Math.min(mapBounds.getNorth(), norway.north);
@@ -1425,12 +306,17 @@
         }
       }
 
+      function debouncedRender() {
+        if (state.renderTimeout) clearTimeout(state.renderTimeout);
+        state.renderTimeout = setTimeout(renderStrikes, 50);
+      }
+
       async function fetchLightning({ quiet = false } = {}) {
         if (state.loading) return;
 
         if (!state.clientId) {
           state.strikes = [];
-          renderStrikes();
+          debouncedRender();
           showMessage("Lynkartet er ikke konfigurert", "Legg inn en gratis Frost-klient-ID for å hente lynregistreringer.");
           statusMain.textContent = "Mangler Frost-klient-ID";
           statusSub.textContent = "Trykk Konfigurer for å starte.";
@@ -1442,10 +328,10 @@
           return;
         }
 
-        const url = buildFrostUrl();
-        if (!url) {
+        const targetUrl = buildFrostUrl();
+        if (!targetUrl) {
           state.strikes = [];
-          renderStrikes();
+          debouncedRender();
           hideMessage();
           statusMain.textContent = "Utenfor dekningsområdet";
           statusSub.textContent = "Flytt kartet tilbake mot Norge.";
@@ -1456,36 +342,29 @@
         if (!quiet) setLoading(true);
 
         try {
-          const credentials = btoa(unescape(encodeURIComponent(`${state.clientId}:`)));
-          const response = await fetchWithTimeout(url, {
-            headers: { Authorization: `Basic ${credentials}`, Accept: "text/plain" }
+          const proxyUrl = `https://corsproxy.io/?` + encodeURIComponent(targetUrl);
+
+          const response = await fetchWithTimeout(proxyUrl, {
+            headers: { Accept: "application/json" }
           }, CONFIG.fetchTimeoutMs);
 
-          if (response.status === 404) {
-            state.strikes = []; state.fetchedAt = new Date();
-            renderStrikes(); hideMessage();
-            statusMain.textContent = "Ingen registrerte lyn i kartområdet";
-            statusSub.textContent = `Kontrollert ${formatClock(state.fetchedAt)}`;
-            return;
-          }
-
-          if (response.status === 401) throw new Error("UNAUTHORIZED");
           if (!response.ok) throw new Error(`HTTP_${response.status}`);
 
           const text = await response.text();
           state.strikes = parseUalf(text);
           state.fetchedAt = new Date();
+
           hideMessage();
-          renderStrikes();
+          debouncedRender();
         } catch (error) {
           if (error.name === "AbortError") {
             showMessage("Tjenesten svarte ikke", "Forespørselen tok for lang tid. Prøv å oppdatere på nytt.");
             statusMain.textContent = "Oppdateringen tok for lang tid";
-          } else if (error.message === "UNAUTHORIZED") {
+          } else if (error.message.includes("401") || error.message.includes("Unauthorized")) {
             showMessage("Klient-ID ble avvist", "Kontroller Frost-klient-ID-en i innstillingene.");
             statusMain.textContent = "Ugyldig Frost-klient-ID";
           } else {
-            showMessage("Kunne ikke hente lyndata", "Kontroller tilkoblingen. En personvernsutvidelse i nettleseren kan også blokkere API-kall.");
+            showMessage("Kunne ikke hente lyndata", "Kontroller tilkoblingen og at klient-ID-en din er aktiv hos MET Norge.");
             statusMain.textContent = "Lyndata kunne ikke lastes";
           }
         } finally {
@@ -1523,8 +402,10 @@
 
       function addAnimatedRing(strike) {
         const icon = L.divIcon({
-          className: "", html: `<div class="strike-ring ${strike.type}"></div>`,
-          iconSize: [18, 18], iconAnchor: [9, 9]
+          className: "", 
+          html: `<div class="strike-ring ${strike.type}"></div>`,
+          iconSize: [18, 18], 
+          iconAnchor: [9, 9]
         });
         L.marker([strike.lat, strike.lon], { icon, interactive: false, keyboard: false, zIndexOffset: -50 }).addTo(ringLayer);
       }
@@ -1559,9 +440,15 @@
         }
 
         if (!state.clientId) return;
+
         const periodLabel = state.timeMode === "now" ? "siste 10 min" : "siste 60 min";
-        statusMain.textContent = visible.length === 0 ? `Ingen synlige lyn · ${periodLabel}` : `${visible.length} lyn · ${cgCount} bakken · ${icCount} i sky`;
-        statusSub.textContent = state.fetchedAt ? `Oppdatert ${formatClock(state.fetchedAt)} · kartutsnittet beholdes` : "Venter på første oppdatering …";
+        statusMain.textContent = visible.length === 0 
+          ? `Ingen lyn i ${periodLabel} i dette området` 
+          : `${visible.length} lyn · ${cgCount} bakken · ${icCount} i sky`;
+        
+        statusSub.textContent = state.fetchedAt 
+          ? `Oppdatert ${formatClock(state.fetchedAt)} · kartutsnittet beholdes` 
+          : "Venter på første oppdatering …";
       }
 
       function setTimeMode(mode) {
@@ -1569,21 +456,28 @@
         state.timeMode = mode;
         storage.set(KEYS.timeMode, mode);
         updateControls();
-        renderStrikes();
+        debouncedRender();
         showToast(mode === "now" ? "Viser lyn fra de siste 10 minuttene" : "Viser lyn fra de siste 60 minuttene");
       }
 
       function toggleType(type) {
-        if (type === "cg") { state.showCg = !state.showCg; storage.set(KEYS.showCg, state.showCg); }
-        else { state.showIc = !state.showIc; storage.set(KEYS.showIc, state.showIc); }
-        updateControls(); renderStrikes();
+        if (type === "cg") { 
+          state.showCg = !state.showCg; 
+          storage.set(KEYS.showCg, state.showCg); 
+        } else { 
+          state.showIc = !state.showIc; 
+          storage.set(KEYS.showIc, state.showIc); 
+        }
+        updateControls(); 
+        debouncedRender();
       }
 
       function requestLocation({ centerMap = true, announce = true } = {}) {
         return new Promise((resolve) => {
           if (!navigator.geolocation || !window.isSecureContext) {
             if (announce) showToast("Posisjon krever en sikker tilkobling (HTTPS)");
-            resolve(false); return;
+            resolve(false); 
+            return;
           }
 
           locationBtn.disabled = true;
@@ -1596,17 +490,42 @@
               const accuracy = Math.max(15, Number(position.coords.accuracy) || 50);
 
               if (state.locationMarker) state.locationMarker.setLatLng([lat, lon]);
-              else state.locationMarker = L.marker([lat, lon], { icon: L.divIcon({ className: "", html: '<div class="position-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Din posisjon" }).bindPopup("Din posisjon").addTo(map);
+              else {
+                state.locationMarker = L.marker([lat, lon], { 
+                  icon: L.divIcon({ 
+                    className: "", 
+                    html: '<div class="position-dot"></div>', 
+                    iconSize: [18, 18], 
+                    iconAnchor: [9, 9] 
+                  }), 
+                  title: "Din posisjon" 
+                }).bindPopup("Din posisjon").addTo(map);
+              }
 
-              if (state.accuracyCircle) state.accuracyCircle.setLatLng([lat, lon]).setRadius(accuracy);
-              else state.accuracyCircle = L.circle([lat, lon], { radius: accuracy, color: "#5da9ff", weight: 1, opacity: 0.75, fillColor: "#5da9ff", fillOpacity: 0.12, interactive: false }).addTo(map);
+              if (state.accuracyCircle) {
+                state.accuracyCircle.setLatLng([lat, lon]).setRadius(accuracy);
+              } else {
+                state.accuracyCircle = L.circle([lat, lon], { 
+                  radius: accuracy, 
+                  color: "#5da9ff", 
+                  weight: 1, 
+                  opacity: 0.75, 
+                  fillColor: "#5da9ff", 
+                  fillOpacity: 0.12, 
+                  interactive: false 
+                }).addTo(map);
+              }
 
               if (centerMap) map.setView([lat, lon], Math.max(map.getZoom(), 10), { animate: true });
-              saveView(); locationBtn.disabled = false;
+              saveView();
+              locationBtn.disabled = false;
               if (announce) showToast("Kartet er sentrert på posisjonen din");
               resolve(true);
             },
-            () => { locationBtn.disabled = false; resolve(false); },
+            () => { 
+              locationBtn.disabled = false; 
+              resolve(false); 
+            },
             { enableHighAccuracy: true, timeout: 12_000, maximumAge: 60_000 }
           );
         });
@@ -1632,17 +551,27 @@
         if (!focusable.length) return;
 
         const first = focusable[0], last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        if (event.shiftKey && document.activeElement === first) { 
+          event.preventDefault(); 
+          last.focus(); 
+        } else if (!event.shiftKey && document.activeElement === last) { 
+          event.preventDefault(); 
+          first.focus(); 
+        }
       }
 
       function saveClientId() {
         const value = clientIdInput.value.trim();
-        if (!value) { showToast("Lim inn en Frost-klient-ID først"); clientIdInput.focus(); return; }
+        if (!value) { 
+          showToast("Lim inn en Frost-klient-ID først"); 
+          clientIdInput.focus(); 
+          return; 
+        }
 
         state.clientId = value;
         storage.set(KEYS.clientId, value);
-        closeSettings(); hideMessage();
+        closeSettings(); 
+        hideMessage();
         showToast("Klient-ID er lagret på denne enheten");
         
         requestLocation({ centerMap: true, announce: false }).then(() => {
@@ -1657,7 +586,7 @@
         clientIdInput.value = "";
         storage.remove(KEYS.clientId);
         state.strikes = [];
-        renderStrikes();
+        debouncedRender();
         closeSettings();
 
         showMessage("Lynkartet er ikke konfigurert", "Legg inn en gratis Frost-klient-ID for å hente lynregistreringer.");
@@ -1674,16 +603,20 @@
         }, CONFIG.refreshIntervalMs);
       }
 
+      // Event Listeners
       nowBtn.addEventListener("click", () => setTimeMode("now"));
       hourBtn.addEventListener("click", () => setTimeMode("hour"));
       ringsBtn.addEventListener("click", () => {
-        state.rings = !state.rings; storage.set(KEYS.rings, state.rings);
-        updateControls(); renderStrikes();
+        state.rings = !state.rings; 
+        storage.set(KEYS.rings, state.rings);
+        updateControls(); 
+        debouncedRender();
         showToast(state.rings ? "Lynringene er slått på" : "Lynringene er slått av");
       });
 
       cgFilterBtn.addEventListener("click", () => toggleType("cg"));
       icFilterBtn.addEventListener("click", () => toggleType("ic"));
+
       locationBtn.addEventListener("click", async () => {
         const found = await requestLocation({ centerMap: true, announce: true });
         if (found && state.clientId) fetchLightning({ quiet: true });
@@ -1697,19 +630,28 @@
       saveClientBtn.addEventListener("click", saveClientId);
       clearClientBtn.addEventListener("click", clearClientId);
 
-      clientIdInput.addEventListener("keydown", (e) => { if (e.key === "Enter") saveClientId(); });
-      settingsBackdrop.addEventListener("click", (e) => { if (e.target === settingsBackdrop) closeSettings(); });
+      clientIdInput.addEventListener("keydown", (e) => { 
+        if (e.key === "Enter") saveClientId(); 
+      });
+
+      settingsBackdrop.addEventListener("click", (e) => { 
+        if (e.target === settingsBackdrop) closeSettings(); 
+      });
+
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && settingsBackdrop.classList.contains("open")) closeSettings();
         trapModalFocus(e);
       });
 
       window.addEventListener("online", () => {
-        updateConnectionBadge(); showToast("Internettforbindelsen er tilbake");
+        updateConnectionBadge(); 
+        showToast("Internettforbindelsen er tilbake");
         if (state.clientId) fetchLightning({ quiet: true });
       });
+
       window.addEventListener("offline", () => {
-        updateConnectionBadge(); showToast("Ingen internettforbindelse");
+        updateConnectionBadge(); 
+        showToast("Ingen internettforbindelse");
       });
 
       window.addEventListener("resize", syncViewportHeight);
@@ -1735,5 +677,3 @@
       start();
     })();
   </script>
-</body>
-</html>

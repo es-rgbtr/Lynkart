@@ -9,26 +9,30 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Lynkart">
-  <meta name="description" content="Mobiltilpasset sanntidskart for lynnedslag fra Blitzortung-nettverket.">
+  <meta name="description" content="Satellittkart med registrerte lynnedslag over Norge.">
   <title>Lynkart Norge</title>
 
-  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADC0lEQVR42u3dMVICURAEUKCswhQvgBm38bDcxswTGBsamagEsPC358/rE1jWq+lmQdnuD8eNyH/Z+RUIHAKHwCFwCBwCh8AhcAgcAocIHAKHwCFwCBwCh8AhcHTO1+cHHHJRxsQ+4Fia55dXOKRRocBBBhxkwGFwwOFswBEu4/0NDukrA47r00YGHKYGHAoFDjLgMDXgSJ4ap/Nm9idgcCgUOMiAw9SAY72pAQcZzgYcZMBhasBhasARUCg9noDBYWrAYWrAYWrAoVDgUChwKBQ4FAocPWR0eMjRfnPcION0djlMDemHw9SAgww4hk0NOEwN6YhDocBBBhxrTY02H/PpgsPUgEOhwEEGHFlTAw5TQ1rgUChwkAGHqQFH+tRo9gRsNhwKBQ4y4DA14EifGnAoFJkQBxlwmBpwmBpw1CuUfk/ApqgVhQKHQhmfJ4VSVOSAjtuRIVNdjhVk5EAc+D8gil2O7lPjR8aY1027kjJ6FspYGZVwkDFYRsFBSsbA1MDRemqsJKMGDq9dNys9ud+RUeJsrJIim8PUgMPUyJERjaN1oQTIyMVBxibg4yPZm4MMOEyNQBmJOPoWSpiMOBxkRH1MNXJzkAGHqZEsIwhH00IJlpGCg4zMHzBpc7R8AyX5D6XWx9F8aiRnuz8c4Rh9t+ILJfilrKnhcgRt4WFno44Ml8PNgIMMOMiAo9rgqCnD5XAz4CADDjLgqDA46stwOdwMONbIBP+XsimOB3ZKhbdb4VAocJABBxlw1BwcM8pwOciAgww4yIAjY3DMLsPlIAMOMuAY0SltZLgcN6bJl73BccvZaBI4FAocCwdHPxkuBxlwkAEHGXCMGhy9ZbgcZMBBBhxkwPHIwUGGy0EGHGTAcb8XsWS4HBfPhsChUOAgA47bBwcZLgcZcJABBxlwPGpwkAGHmwEHGXAs7xQy4HAz4CADjvuFDDj+DA5vty7InF8A+OvrSJ0Nl0OhwEEGHMs7hQw4yIDjmh4hw6sVcTkEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4vMNyQGZdiNJzbgAAAAASUVORK5CYII=">
-  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADC0lEQVR42u3dMVICURAEUKCswhQvgBm38bDcxswTGBsamagEsPC358/rE1jWq+lmQdnuD8eNyH/Z+RUIHAKHwCFwCBwCh8AhcAgcAocIHAKHwCFwCBwCh8AhcHTO1+cHHHJRxsQ+4Fia55dXOKRRocBBBhxkwGFwwOFswBEu4/0NDukrA47r00YGHKYGHAoFDjLgMDXgSJ4ap/Nm9idgcCgUOMiAw9SAY72pAQcZzgYcZMBhasBhasARUCg9noDBYWrAYWrAYWrAoVDgUChwKBQ4FAocPWR0eMjRfnPcION0djlMDemHw9SAgww4hk0NOEwN6YhDocBBBhxrTY02H/PpgsPUgEOhwEEGHFlTAw5TQ1rgUChwkAGHqQFH+tRo9gRsNhwKBQ4y4DA14EifGnAoFJkQBxlwmBpwmBpw1CuUfk/ApqgVhQKHQhmfJ4VSVOSAjtuRIVNdjhVk5EAc+D8gil2O7lPjR8aY1027kjJ6FspYGZVwkDFYRsFBSsbA1MDRemqsJKMGDq9dNys9ud+RUeJsrJIim8PUgMPUyJERjaN1oQTIyMVBxibg4yPZm4MMOEyNQBmJOPoWSpiMOBxkRH1MNXJzkAGHqZEsIwhH00IJlpGCg4zMHzBpc7R8AyX5D6XWx9F8aiRnuz8c4Rh9t+ILJfilrKnhcgRt4WFno44Ml8PNgIMMOMiAo9rgqCnD5XAz4CADDjLgqDA46stwOdwMONbIBP+XsimOB3ZKhbdb4VAocJABBxlw1BwcM8pwOciAgww4yIAjY3DMLsPlIAMOMuAY0SltZLgcN6bJl73BccvZaBI4FAocCwdHPxkuBxlwkAEHGXCMGhy9ZbgcZMBBBhxkwPHIwUGGy0EGHGTAcb8XsWS4HBfPhsChUOAgA47bBwcZLgcZcJABBxlwPGpwkAGHmwEHGXAs7xQy4HAz4CADjvuFDDj+DA5vty7InF8A+OvrSJ0Nl0OhwEEGHMs7hQw4yIDjmh4hw6sVcTkEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4vMNyQGZdiNJzbgAAAAASUVORK5CYII=">
+  <!-- Leaflet: kartmotoren -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <style>
     :root {
       color-scheme: dark;
       --bg: #07111f;
-      --panel: rgba(8, 20, 35, .94);
+      --panel: rgba(7, 17, 31, 0.94);
       --panel-solid: #0d1b2b;
-      --panel-2: #102033;
-      --line: rgba(255, 255, 255, .14);
+      --panel-2: #112238;
+      --line: rgba(255, 255, 255, 0.14);
       --text: #f5f8fc;
-      --muted: #a8b6c8;
+      --muted: #a9b7c9;
       --accent: #ffd84d;
-      --success: #3edc8d;
+      --green: #62e3a2;
+      --cg: #ffbd38;
+      --ic: #61caff;
       --danger: #ff7b7b;
-      --focus: #8bc6ff;
+      --focus: #9bd2ff;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-right: env(safe-area-inset-right, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -48,9 +52,15 @@
       margin: 0;
       overflow: hidden;
       background: var(--bg);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      text-rendering: optimizeLegibility;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
     }
 
     body {
@@ -59,7 +69,7 @@
     }
 
     button,
-    select {
+    input {
       font: inherit;
     }
 
@@ -70,21 +80,14 @@
     }
 
     button:focus-visible,
-    select:focus-visible {
+    input:focus-visible,
+    a:focus-visible {
       outline: 3px solid var(--focus);
       outline-offset: 2px;
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    svg {
+      display: block;
     }
 
     .app {
@@ -96,26 +99,36 @@
       background: var(--bg);
     }
 
-    .app[aria-busy="true"] .live-dot {
-      background: var(--accent);
-    }
-
-    header {
+    .topbar {
       padding:
-        calc(10px + var(--safe-top))
-        calc(14px + var(--safe-right))
-        10px
-        calc(14px + var(--safe-left));
+        calc(9px + var(--safe-top))
+        calc(13px + var(--safe-right))
+        9px
+        calc(13px + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(180deg, rgba(7,17,31,.99), rgba(7,17,31,.93));
       border-bottom: 1px solid var(--line);
-      z-index: 5;
+      background: linear-gradient(180deg, rgba(7, 17, 31, 0.99), rgba(7, 17, 31, 0.94));
+      z-index: 800;
     }
 
     .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      flex: 0 0 auto;
+      width: 31px;
+      height: 31px;
+      color: var(--accent);
+    }
+
+    .brand-copy {
       min-width: 0;
     }
 
@@ -123,10 +136,11 @@
       margin: 0;
       font-size: 20px;
       line-height: 1.05;
-      letter-spacing: -.025em;
+      letter-spacing: -0.025em;
     }
 
     .subtitle {
+      max-width: 270px;
       margin-top: 4px;
       color: var(--muted);
       font-size: 12px;
@@ -135,36 +149,41 @@
       text-overflow: ellipsis;
     }
 
-    .live {
+    .top-actions {
       flex: 0 0 auto;
-      min-width: 67px;
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      justify-content: center;
       gap: 7px;
-      padding: 7px 10px;
-      border: 1px solid rgba(62,220,141,.3);
-      border-radius: 999px;
-      background: rgba(62,220,141,.11);
-      color: #a6f4cd;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: .02em;
     }
 
-    .live.offline {
-      border-color: rgba(255,123,123,.3);
-      background: rgba(255,123,123,.1);
-      color: #ffc0c0;
+    .live-badge {
+      min-height: 34px;
+      padding: 7px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(98, 227, 162, 0.32);
+      border-radius: 999px;
+      background: rgba(98, 227, 162, 0.11);
+      color: #b3f6d4;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .live-badge.offline {
+      border-color: rgba(255, 123, 123, 0.35);
+      background: rgba(255, 123, 123, 0.1);
+      color: #ffc3c3;
     }
 
     .live-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 0 0 rgba(62,220,141,.55);
-      animation: pulse 1.8s infinite;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(98, 227, 162, 0.5);
+      animation: livePulse 1.8s infinite;
     }
 
     .offline .live-dot {
@@ -173,211 +192,263 @@
       box-shadow: none;
     }
 
-    @keyframes pulse {
-      70% { box-shadow: 0 0 0 7px rgba(62,220,141,0); }
-      100% { box-shadow: 0 0 0 0 rgba(62,220,141,0); }
+    @keyframes livePulse {
+      70% {
+        box-shadow: 0 0 0 7px rgba(98, 227, 162, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(98, 227, 162, 0);
+      }
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text);
+    }
+
+    .icon-button svg {
+      width: 20px;
+      height: 20px;
     }
 
     .controls {
-      padding: 8px calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
+      padding:
+        8px
+        calc(10px + var(--safe-right))
+        8px
+        calc(10px + var(--safe-left));
       display: grid;
-      gap: 8px;
-      background: var(--panel);
+      grid-template-columns: minmax(0, 1fr) 42px 42px 42px;
+      gap: 7px;
       border-bottom: 1px solid var(--line);
-      z-index: 4;
+      background: var(--panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-    }
-
-    .control-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-    }
-
-    .control-row::-webkit-scrollbar {
-      display: none;
+      z-index: 790;
     }
 
     .segmented {
-      flex: 0 0 auto;
-      display: inline-grid;
-      grid-auto-flow: column;
-      grid-auto-columns: max-content;
-      gap: 3px;
+      min-width: 0;
       padding: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
       border: 1px solid var(--line);
       border-radius: 12px;
-      background: rgba(255,255,255,.045);
-    }
-
-    .segment,
-    .tool,
-    .map-select {
-      min-height: 40px;
-      border-radius: 9px;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 720;
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .segment {
-      padding: 8px 11px;
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 7px;
+      border-radius: 9px;
       background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 790;
       white-space: nowrap;
     }
 
     .segment[aria-pressed="true"] {
       background: var(--accent);
       color: #171300;
-      box-shadow: 0 1px 0 rgba(255,255,255,.25) inset;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
-    .tool {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 8px 11px;
+    .control-button {
+      width: 42px;
+      height: 46px;
+      display: inline-grid;
+      place-items: center;
       border: 1px solid var(--line);
+      border-radius: 12px;
       background: var(--panel-2);
-      white-space: nowrap;
-      scroll-snap-align: start;
+      color: var(--text);
     }
 
-    .tool[aria-pressed="true"] {
-      border-color: rgba(255,216,77,.5);
-      background: rgba(255,216,77,.14);
-      color: #ffe991;
+    .control-button svg {
+      width: 21px;
+      height: 21px;
     }
 
-    .tool:active,
-    .segment:active {
-      transform: scale(.98);
+    .control-button[aria-pressed="true"] {
+      border-color: rgba(255, 216, 77, 0.5);
+      background: rgba(255, 216, 77, 0.14);
+      color: var(--accent);
     }
 
-    .tool:disabled {
-      opacity: .55;
+    .control-button:active,
+    .segment:active,
+    .icon-button:active {
+      transform: scale(0.97);
+    }
+
+    .control-button:disabled {
+      opacity: 0.5;
       cursor: default;
-    }
-
-    .map-select-wrap {
-      position: relative;
-      flex: 0 0 auto;
-    }
-
-    .map-select {
-      max-width: 160px;
-      padding: 8px 32px 8px 11px;
-      border: 1px solid var(--line);
-      appearance: none;
-      -webkit-appearance: none;
-      background: var(--panel-2);
-    }
-
-    .map-select-wrap::after {
-      content: "â";
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-56%);
-      color: var(--muted);
-      pointer-events: none;
     }
 
     .map-wrap {
       position: relative;
       min-height: 0;
       overflow: hidden;
-      background: #101820;
+      background: #0a1320;
       isolation: isolate;
     }
 
-    iframe {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      background: #101820;
-    }
-
-    .loading,
-    .error-panel {
+    #map {
       position: absolute;
       inset: 0;
-      z-index: 3;
+      background: #0a1320;
+    }
+
+    .map-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 420;
+      pointer-events: none;
+      background: rgba(4, 11, 20, 0.08);
+    }
+
+    .legend {
+      position: absolute;
+      left: calc(10px + var(--safe-left));
+      bottom: 12px;
+      z-index: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .legend-chip {
+      min-height: 34px;
+      padding: 7px 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(7, 17, 31, 0.88);
+      color: var(--text);
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 11px;
+      font-weight: 760;
+    }
+
+    .legend-chip[aria-pressed="false"] {
+      opacity: 0.46;
+      text-decoration: line-through;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+    }
+
+    .legend-dot.cg {
+      background: var(--cg);
+    }
+
+    .legend-dot.ic {
+      background: var(--ic);
+    }
+
+    .loading-panel,
+    .message-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 760;
       display: grid;
       place-items: center;
       padding: 24px;
-      background: #0b1624;
-      transition: opacity .24s ease, visibility .24s ease;
+      background: rgba(7, 17, 31, 0.76);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
-    .loading.hidden,
-    .error-panel[hidden] {
+    .loading-panel.hidden,
+    .message-panel[hidden] {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
     .loading-box,
-    .error-box {
-      width: min(340px, 100%);
+    .message-box {
+      width: min(355px, 100%);
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: rgba(13, 27, 43, 0.96);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
       text-align: center;
     }
 
     .spinner {
-      width: 36px;
-      height: 36px;
-      margin: 0 auto 13px;
-      border: 3px solid rgba(255,255,255,.16);
+      width: 35px;
+      height: 35px;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
       border-top-color: var(--accent);
       border-radius: 50%;
-      animation: spin .8s linear infinite;
+      animation: spin 0.75s linear infinite;
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    .loading p,
-    .error-box p {
+    .loading-box p,
+    .message-box p {
       margin: 0;
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
     }
 
-    .error-icon {
-      margin-bottom: 10px;
-      font-size: 36px;
+    .message-box h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
     }
 
-    .error-box h2 {
-      margin: 0 0 7px;
-      font-size: 18px;
+    .message-icon {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 11px;
+      color: var(--accent);
     }
 
-    .error-actions {
-      margin-top: 15px;
+    .message-actions {
+      margin-top: 14px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .error-actions button {
-      min-height: 42px;
-      padding: 9px;
+    .message-actions button {
+      min-height: 43px;
+      padding: 10px;
       border-radius: 11px;
       font-weight: 800;
     }
 
-    .primary {
+    .primary-button {
       background: var(--accent);
       color: #171300;
     }
@@ -389,7 +460,7 @@
     }
 
     .statusbar {
-      min-height: calc(48px + var(--safe-bottom));
+      min-height: calc(52px + var(--safe-bottom));
       padding:
         8px
         calc(12px + var(--safe-right))
@@ -398,93 +469,113 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
+      gap: 12px;
       border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 11px;
-      z-index: 5;
+      background: var(--panel);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
+      z-index: 800;
     }
 
-    .status-text {
+    .status-copy {
       min-width: 0;
-      overflow: hidden;
     }
 
     .status-main {
       color: var(--text);
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 790;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .status-sub {
-      margin-top: 2px;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .info-btn {
-      flex: 0 0 auto;
-      min-height: 34px;
-      padding: 7px 10px;
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(67px + var(--safe-bottom));
+      z-index: 1200;
+      max-width: calc(100% - 28px);
+      padding: 10px 13px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: rgba(255,255,255,.06);
+      border-radius: 11px;
+      background: rgba(13, 27, 43, 0.98);
       color: var(--text);
-      font-weight: 800;
+      box-shadow: 0 13px 34px rgba(0, 0, 0, 0.38);
+      font-size: 13px;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
     }
 
-    .sheet-backdrop {
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 20;
+      z-index: 1500;
       display: none;
       align-items: flex-end;
-      background: rgba(0,0,0,.56);
+      background: rgba(0, 0, 0, 0.58);
     }
 
-    .sheet-backdrop.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
     .sheet {
       width: 100%;
-      max-height: 84dvh;
-      overflow: auto;
-      overscroll-behavior: contain;
+      max-height: 88dvh;
       padding:
         12px
         calc(18px + var(--safe-right))
         calc(20px + var(--safe-bottom))
         calc(18px + var(--safe-left));
+      overflow: auto;
+      overscroll-behavior: contain;
       border-top: 1px solid var(--line);
-      border-radius: 20px 20px 0 0;
+      border-radius: 21px 21px 0 0;
       background: var(--panel-solid);
-      box-shadow: 0 -15px 50px rgba(0,0,0,.45);
-      animation: sheet-in .2s ease-out;
+      box-shadow: 0 -18px 55px rgba(0, 0, 0, 0.48);
+      animation: sheetIn 0.2s ease-out;
     }
 
-    @keyframes sheet-in {
-      from { transform: translateY(16px); opacity: .7; }
-      to { transform: translateY(0); opacity: 1; }
+    @keyframes sheetIn {
+      from {
+        opacity: 0.7;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    .handle {
+    .sheet-handle {
       width: 42px;
       height: 5px;
       margin: 0 auto 15px;
       border-radius: 999px;
-      background: rgba(255,255,255,.25);
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .sheet h2 {
-      margin: 0 0 12px;
-      font-size: 20px;
+      margin: 0 0 8px;
+      font-size: 21px;
     }
 
     .sheet h3 {
@@ -494,68 +585,246 @@
 
     .sheet p {
       margin: 0 0 12px;
-      color: #c4d0dd;
+      color: #c5d1df;
       font-size: 14px;
       line-height: 1.48;
     }
 
+    .setup-card,
+    .notice,
+    .warning {
+      padding: 13px;
+      border-radius: 13px;
+    }
+
+    .setup-card {
+      margin: 13px 0;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
     .notice {
-      padding: 12px;
-      border: 1px solid rgba(255,216,77,.25);
-      border-radius: 12px;
-      background: rgba(255,216,77,.08);
+      border: 1px solid rgba(255, 216, 77, 0.24);
+      background: rgba(255, 216, 77, 0.075);
     }
 
     .warning {
-      padding: 12px;
-      border: 1px solid rgba(255,123,123,.24);
-      border-radius: 12px;
-      background: rgba(255,123,123,.08);
+      border: 1px solid rgba(255, 123, 123, 0.25);
+      background: rgba(255, 123, 123, 0.075);
     }
 
-    .close {
+    .field-label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 780;
+    }
+
+    .client-input {
       width: 100%;
-      min-height: 45px;
-      margin-top: 8px;
-      padding: 12px;
+      min-height: 46px;
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.19);
+      border-radius: 11px;
+      background: #091625;
+      color: var(--text);
+      font-size: 16px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .client-input::placeholder {
+      color: #718197;
+    }
+
+    .field-help {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .external-link {
+      color: #9bd2ff;
+      font-weight: 760;
+      text-underline-offset: 3px;
+    }
+
+    .sheet-actions {
+      margin-top: 13px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .sheet-actions.two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .sheet-actions button {
+      min-height: 46px;
+      padding: 11px;
       border-radius: 12px;
-      background: var(--accent);
-      color: #171300;
+      font-weight: 830;
+    }
+
+    .text-button {
+      margin-top: 12px;
+      padding: 8px 0;
+      background: transparent;
+      color: #ffabab;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    /* Leaflet-tilpasninger */
+    .leaflet-container {
+      font-family: inherit;
+    }
+
+    .leaflet-control-zoom {
+      margin-right: calc(10px + var(--safe-right)) !important;
+      margin-bottom: 12px !important;
+      border: 0 !important;
+      border-radius: 11px !important;
+      overflow: hidden;
+      box-shadow: 0 7px 21px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .leaflet-control-zoom a {
+      width: 42px !important;
+      height: 42px !important;
+      line-height: 40px !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.16) !important;
+      background: rgba(250, 252, 255, 0.94) !important;
+      color: #17202b !important;
+      font-size: 25px !important;
+    }
+
+    .leaflet-control-attribution {
+      max-width: 68vw;
+      padding: 2px 5px !important;
+      background: rgba(7, 17, 31, 0.68) !important;
+      color: rgba(255, 255, 255, 0.72) !important;
+      font-size: 8px !important;
+    }
+
+    .leaflet-control-attribution a {
+      color: #cbe8ff !important;
+    }
+
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #0d1b2b;
+      color: var(--text);
+    }
+
+    .leaflet-popup-content-wrapper {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      box-shadow: 0 13px 35px rgba(0, 0, 0, 0.45);
+    }
+
+    .leaflet-popup-content {
+      margin: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .popup-title {
+      margin-bottom: 5px;
       font-weight: 850;
     }
 
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(62px + var(--safe-bottom));
-      z-index: 30;
-      max-width: calc(100% - 30px);
-      padding: 10px 13px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      background: rgba(13,27,43,.98);
-      color: var(--text);
-      box-shadow: 0 12px 32px rgba(0,0,0,.36);
-      font-size: 13px;
-      text-align: center;
+    .popup-row {
+      color: #c4d1df;
+    }
+
+    .position-dot {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      background: #308dff;
+      box-shadow: 0 2px 9px rgba(0, 0, 0, 0.42);
+    }
+
+    .position-dot::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 2px solid rgba(93, 169, 255, 0.55);
+      border-radius: 50%;
+      animation: positionPulse 2s infinite;
+    }
+
+    @keyframes positionPulse {
+      0% {
+        opacity: 0.8;
+        transform: scale(0.65);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.35);
+      }
+    }
+
+    .strike-ring {
+      width: 18px;
+      height: 18px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
       opacity: 0;
-      transform: translate(-50%, 18px);
-      transition: opacity .2s ease, transform .2s ease;
-      pointer-events: none;
+      transform: scale(0.25);
+      animation: strikeRing 2.4s ease-out infinite;
+      filter: drop-shadow(0 0 4px currentColor);
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .strike-ring.cg {
+      color: var(--cg);
     }
 
-    @media (max-width: 390px) {
+    .strike-ring.ic {
+      color: var(--ic);
+    }
+
+    @keyframes strikeRing {
+      0% {
+        opacity: 0.95;
+        transform: scale(0.25);
+      }
+      75% {
+        opacity: 0.25;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(3.4);
+      }
+    }
+
+    @media (max-width: 370px) {
       .subtitle {
-        max-width: 210px;
+        max-width: 190px;
       }
 
-      .tool .optional-label {
-        display: none;
+      .live-badge {
+        padding-inline: 8px;
+      }
+
+      .controls {
+        grid-template-columns: minmax(0, 1fr) 40px 40px 40px;
+        gap: 5px;
+        padding-inline: 7px;
+      }
+
+      .control-button {
+        width: 40px;
+      }
+
+      .segment {
+        font-size: 12px;
       }
     }
 
@@ -580,187 +849,292 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 
 <body>
-  <main class="app" id="app" aria-busy="true">
-    <header>
+  <main class="app" id="app">
+    <header class="topbar">
       <div class="brand">
-        <h1>â¡ Lynkart</h1>
-        <div class="subtitle">Sanntidsregistreringer over Norge og Europa</div>
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M18.2 2.5 7.4 17h7.1l-2.3 12.5L25 13.2h-7.2l.4-10.7Z"
+            fill="currentColor"
+            stroke="#fff"
+            stroke-width="1.1"
+            stroke-linejoin="round"/>
+        </svg>
+
+        <div class="brand-copy">
+          <h1>Lynkart</h1>
+          <div class="subtitle">Satellittkart over registrerte lyn i Norge</div>
+        </div>
       </div>
-      <div class="live" id="connectionBadge" aria-live="polite">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="connectionText">LIVE</span>
+
+      <div class="top-actions">
+        <div class="live-badge" id="connectionBadge" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="connectionText">LIVE</span>
+        </div>
+
+        <button
+          class="icon-button"
+          id="settingsBtn"
+          type="button"
+          aria-label="Innstillinger og informasjon"
+          aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 10.7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="7.3" r="1.2" fill="currentColor"/>
+          </svg>
+        </button>
       </div>
     </header>
 
-    <section class="controls" aria-label="Kartinnstillinger">
-      <div class="control-row">
-        <div class="segmented" role="group" aria-label="Tidsperiode">
-          <button class="segment" id="latestBtn" type="button" aria-pressed="true">
-            ð¢ Nyeste
-          </button>
-          <button class="segment" id="hourBtn" type="button" aria-pressed="false">
-            â± 60 min
-          </button>
-        </div>
-
-        <label class="map-select-wrap">
-          <span class="sr-only">Velg karttype</span>
-          <select class="map-select" id="mapStyleSelect" aria-label="Karttype">
-            <option value="1">ð° Satellitt</option>
-            <option value="0">ðº Standard</option>
-            <option value="3">â° Terreng</option>
-            <option value="2">ð MÃ¸rkt</option>
-          </select>
-        </label>
-
-        <button class="tool" id="circlesBtn" type="button" aria-pressed="true">
-          â <span class="optional-label">Lynringer</span>
+    <nav class="controls" aria-label="Kartkontroller">
+      <div class="segmented" role="group" aria-label="Tidsperiode">
+        <button class="segment" id="nowBtn" type="button" aria-pressed="true">
+          NÃ¥ Â· 10 min
         </button>
-
-        <button class="tool" id="locateBtn" type="button">
-          â <span class="optional-label">Min posisjon</span>
-        </button>
-
-        <button class="tool" id="fullscreenBtn" type="button">
-          â¶ <span class="optional-label">Fullskjerm</span>
-        </button>
-
-        <button class="tool" id="reloadBtn" type="button" aria-label="Oppdater kartet">
-          â» <span class="optional-label">Oppdater</span>
+        <button class="segment" id="hourBtn" type="button" aria-pressed="false">
+          Siste 60 min
         </button>
       </div>
-    </section>
 
-    <section class="map-wrap" id="mapSection" aria-label="Lynkart">
-      <div class="loading" id="loading" role="status" aria-live="polite">
+      <button
+        class="control-button"
+        id="locationBtn"
+        type="button"
+        aria-label="Finn min posisjon"
+        title="Min posisjon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <button
+        class="control-button"
+        id="ringsBtn"
+        type="button"
+        aria-label="SlÃ¥ lynringer av eller pÃ¥"
+        aria-pressed="true"
+        title="Lynringer">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+          <circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+        </svg>
+      </button>
+
+      <button
+        class="control-button"
+        id="refreshBtn"
+        type="button"
+        aria-label="Oppdater lynregistreringene"
+        title="Oppdater">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M19.2 8.2A8 8 0 1 0 20 14"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M19.2 3.8v4.7h-4.7"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+
+    <section class="map-wrap" aria-label="Lynkart">
+      <div id="map"></div>
+      <div class="map-shade" aria-hidden="true"></div>
+
+      <div class="legend" aria-label="Lyntyper">
+        <button class="legend-chip" id="cgFilterBtn" type="button" aria-pressed="true">
+          <span class="legend-dot cg" aria-hidden="true"></span>
+          Skyâbakke
+        </button>
+        <button class="legend-chip" id="icFilterBtn" type="button" aria-pressed="true">
+          <span class="legend-dot ic" aria-hidden="true"></span>
+          I sky
+        </button>
+      </div>
+
+      <div class="loading-panel hidden" id="loadingPanel" role="status" aria-live="polite">
         <div class="loading-box">
           <div class="spinner" aria-hidden="true"></div>
-          <p id="loadingText">Laster sanntidskart â¦</p>
+          <p id="loadingText">Henter lynregistreringer â¦</p>
         </div>
       </div>
 
-      <div class="error-panel" id="errorPanel" hidden>
-        <div class="error-box">
-          <div class="error-icon" aria-hidden="true">â ï¸</div>
-          <h2>Kartet svarer ikke</h2>
-          <p>Kontroller internettforbindelsen, eller Ã¥pne Blitzortung-kartet direkte.</p>
-          <div class="error-actions">
-            <button class="primary" id="retryBtn" type="button">PrÃ¸v igjen</button>
-            <button class="secondary-button" id="openDirectBtn" type="button">Ãpne direkte</button>
+      <div class="message-panel" id="messagePanel" hidden>
+        <div class="message-box">
+          <svg class="message-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              d="M18.2 2.5 7.4 17h7.1l-2.3 12.5L25 13.2h-7.2l.4-10.7Z"
+              fill="currentColor"
+              stroke="#fff"
+              stroke-width="1.1"
+              stroke-linejoin="round"/>
+          </svg>
+          <h2 id="messageTitle">Lynkartet er ikke konfigurert</h2>
+          <p id="messageText">Legg inn en Frost-klient-ID for Ã¥ hente lynregistreringer.</p>
+          <div class="message-actions">
+            <button class="primary-button" id="messageSettingsBtn" type="button">
+              Konfigurer
+            </button>
+            <button class="secondary-button" id="messageRetryBtn" type="button">
+              PrÃ¸v igjen
+            </button>
           </div>
         </div>
       </div>
-
-      <iframe
-        id="lightningMap"
-        title="Sanntidskart over lynnedslag"
-        allow="geolocation; fullscreen"
-        loading="eager"
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
     </section>
 
     <footer class="statusbar">
-      <div class="status-text" aria-live="polite">
-        <div class="status-main" id="statusMain">Laster kart â¦</div>
-        <div class="status-sub" id="statusSub">Hvitt er nyest; mÃ¸rkere rÃ¸dt er eldre registreringer.</div>
+      <div class="status-copy" aria-live="polite">
+        <div class="status-main" id="statusMain">GjÃ¸r kartet klart â¦</div>
+        <div class="status-sub" id="statusSub">Kartutsnitt og zoom lagres automatisk.</div>
       </div>
-      <button class="info-btn" id="infoBtn" type="button" aria-haspopup="dialog">
-        Info
-      </button>
     </footer>
   </main>
 
   <div
-    class="sheet-backdrop"
-    id="sheetBackdrop"
+    class="modal-backdrop"
+    id="settingsBackdrop"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="infoTitle"
+    aria-labelledby="settingsTitle"
     aria-hidden="true">
+
     <article class="sheet">
-      <div class="handle" aria-hidden="true"></div>
-      <h2 id="infoTitle">Om lynkartet</h2>
+      <div class="sheet-handle" aria-hidden="true"></div>
 
+      <h2 id="settingsTitle">Innstillinger</h2>
       <p>
-        Lynregistreringene kommer fra Blitzortungs frivillige, landbaserte
-        mÃ¥lenettverk. Satellitt, standardkart og terreng er bare ulike
-        bakgrunnskart.
+        Kartet bruker MET Norges Frost-tjeneste for lynregistreringer.
+        Du trenger en gratis klient-ID. Den lagres bare lokalt i nettleseren pÃ¥ denne enheten.
       </p>
 
-      <h3>Tidsvalg</h3>
-      <p>
-        <strong>Nyeste</strong> viser kartets korteste tilgjengelige
-        tidsperiode. <strong>60 min</strong> viser registreringene fra den
-        siste timen.
-      </p>
+      <div class="setup-card">
+        <label class="field-label" for="clientIdInput">Frost klient-ID</label>
+        <input
+          class="client-input"
+          id="clientIdInput"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="none"
+          spellcheck="false"
+          placeholder="Lim inn klient-ID her">
 
-      <h3>Lynringer</h3>
+        <div class="field-help">
+          Opprett bruker og klient-ID hos
+          <a
+            class="external-link"
+            href="https://frost.met.no/auth/requestCredentials.html"
+            target="_blank"
+            rel="noopener noreferrer">Frost / MET Norge</a>.
+          Klienthemmeligheten skal ikke legges inn her.
+        </div>
+
+        <div class="sheet-actions two">
+          <button class="primary-button" id="saveClientBtn" type="button">
+            Lagre og start
+          </button>
+          <button class="secondary-button" id="closeSettingsBtn" type="button">
+            Lukk
+          </button>
+        </div>
+
+        <button class="text-button" id="clearClientBtn" type="button">
+          Slett lagret klient-ID
+        </button>
+      </div>
+
+      <h3>Slik fungerer visningen</h3>
       <p>
-        Ringene er en visuell animasjon rundt nye registreringer. De er ikke
-        en presis beregning av hvor tordenlyden befinner seg.
+        <strong>NÃ¥ Â· 10 min</strong> viser registreringene fra de siste ti minuttene.
+        <strong>Siste 60 min</strong> viser hele den siste timen.
+        Bytte mellom periodene endrer bare punktene â kartets posisjon og zoom beholdes.
       </p>
 
       <p class="notice">
-        <strong>Skyâbakke og skyâsky:</strong> Den Ã¥pne Blitzortung-visningen
-        gir ikke et pÃ¥litelig filter for Ã¥ skille disse typene. Kartet viser
-        derfor registrerte utladninger samlet.
-      </p>
-
-      <p class="warning">
-        <strong>Sikkerhet:</strong> Kartet er veiledende og kan inneholde
-        forsinkelser eller posisjonsfeil. Det skal ikke brukes alene for Ã¥
-        beskytte mennesker, bÃ¥ter, luftfart eller utstyr.
+        <strong>Lyntyper:</strong> Gult viser skyâbakke-lyn. BlÃ¥tt viser lyn registrert i sky.
+        Trykk pÃ¥ forklaringene nederst i kartet for Ã¥ skjule eller vise en type.
       </p>
 
       <p>
-        For en app-lignende visning pÃ¥ iPhone: Ã¥pne siden i Safari, trykk
-        <strong>Del</strong> og velg <strong>Legg til pÃ¥ Hjem-skjermen</strong>.
+        Lynringene er en visuell animasjon rundt de nyeste registreringene.
+        De viser ikke en nÃ¸yaktig lydbÃ¸lge eller tordenfront.
       </p>
 
-      <button class="close" id="closeSheet" type="button">Lukk</button>
+      <p class="warning">
+        <strong>Sikkerhet:</strong> Data kan vÃ¦re forsinket, ufullstendig eller feilplassert.
+        Kartet skal ikke brukes alene for Ã¥ beskytte mennesker, bÃ¥ter, luftfart eller utstyr.
+      </p>
+
+      <p>
+        Posisjon fungerer nÃ¥r siden ligger pÃ¥ en sikker HTTPS-adresse, for eksempel GitHub Pages.
+        FÃ¸rste gang siden Ã¥pnes, ber den om tilgang til posisjonen din.
+      </p>
     </article>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <script>
     (() => {
-      'use strict';
-
-      const MAP_BASE_URL = 'https://map.blitzortung.org/index.php';
-      const LOAD_TIMEOUT_MS = 15000;
+      "use strict";
 
       /*
-       * Blitzortungs dokumenterte omrÃ¥de er 0â23.
-       * Verdi 11 tilsvarer 60 minutter i dagens kart.
-       * "Nyeste" bruker den korteste stabile visningen vi kan sette via URL.
+       * LYNDATA
+       * -------
+       * Endepunkt: MET Norge Frost /lightning/v0.ualf
+       * Autentisering: HTTP Basic med klient-ID som brukernavn og tomt passord.
+       *
+       * Klient-ID legges inn via innstillingsvinduet og lagres i localStorage.
+       * Ingen klienthemmelighet brukes eller lagres.
        */
-      const TIME_MODES = {
-        latest: { range: 1, label: 'Nyeste registreringer' },
-        hour: { range: 11, label: 'Siste 60 minutter' }
+
+      const CONFIG = {
+        defaultCenter: [58.999, 10.035], // Stavern
+        defaultZoom: 8,
+        nowMinutes: 10,
+        historyMinutes: 60,
+        requestMinutes: 70,
+        refreshIntervalMs: 60_000,
+        fetchTimeoutMs: 18_000,
+        maxRenderedStrikes: 6000,
+        maxAnimatedRings: 35,
+
+        // Omtrent Norge og nÃ¦rliggende havomrÃ¥der.
+        norwayBounds: {
+          south: 56.5,
+          west: 2.0,
+          north: 72.5,
+          east: 33.5
+        }
       };
 
-      const DEFAULTS = {
-        style: 1,
-        zoom: 7,
-        lat: 59.02,
-        lon: 10.03,
-        timeMode: 'latest',
-        circles: true
+      const KEYS = {
+        clientId: "lynkart-frost-client-id",
+        center: "lynkart-center",
+        zoom: "lynkart-zoom",
+        timeMode: "lynkart-time-mode",
+        rings: "lynkart-rings",
+        showCg: "lynkart-show-cg",
+        showIc: "lynkart-show-ic"
       };
 
       const storage = {
-        get(key, fallback) {
+        get(key, fallback = null) {
           try {
             const value = localStorage.getItem(key);
             return value === null ? fallback : value;
@@ -768,207 +1142,838 @@
             return fallback;
           }
         },
+
         set(key, value) {
           try {
             localStorage.setItem(key, String(value));
           } catch {
-            // Privat modus eller blokkert lagring skal ikke stoppe kartet.
+            // Kartet skal fortsatt virke dersom lokal lagring er blokkert.
+          }
+        },
+
+        remove(key) {
+          try {
+            localStorage.removeItem(key);
+          } catch {
+            // Ignorer.
           }
         }
       };
 
-      const numberFromStorage = (key, fallback, min, max) => {
-        const value = Number(storage.get(key, fallback));
-        return Number.isFinite(value) && value >= min && value <= max
-          ? value
-          : fallback;
-      };
+      function readSavedCenter() {
+        try {
+          const parsed = JSON.parse(storage.get(KEYS.center, "null"));
+          if (
+            Array.isArray(parsed) &&
+            parsed.length === 2 &&
+            Number.isFinite(parsed[0]) &&
+            Number.isFinite(parsed[1])
+          ) {
+            return parsed;
+          }
+        } catch {
+          // Bruk standardposisjon.
+        }
 
-      const savedTimeMode = storage.get('lynkart-timemode', DEFAULTS.timeMode);
+        return CONFIG.defaultCenter;
+      }
+
+      function readSavedZoom() {
+        const zoom = Number(storage.get(KEYS.zoom, CONFIG.defaultZoom));
+        return Number.isFinite(zoom) && zoom >= 3 && zoom <= 19
+          ? zoom
+          : CONFIG.defaultZoom;
+      }
+
+      const savedMode = storage.get(KEYS.timeMode, "now");
+
       const state = {
-        style: numberFromStorage('lynkart-style', DEFAULTS.style, 0, 3),
-        zoom: numberFromStorage('lynkart-zoom', DEFAULTS.zoom, 1, 18),
-        lat: numberFromStorage('lynkart-lat', DEFAULTS.lat, -90, 90),
-        lon: numberFromStorage('lynkart-lon', DEFAULTS.lon, -180, 180),
-        timeMode: Object.hasOwn(TIME_MODES, savedTimeMode)
-          ? savedTimeMode
-          : DEFAULTS.timeMode,
-        circles: storage.get('lynkart-circles', String(DEFAULTS.circles)) !== 'false'
+        clientId: storage.get(KEYS.clientId, "").trim(),
+        timeMode: savedMode === "hour" ? "hour" : "now",
+        rings: storage.get(KEYS.rings, "true") !== "false",
+        showCg: storage.get(KEYS.showCg, "true") !== "false",
+        showIc: storage.get(KEYS.showIc, "true") !== "false",
+        strikes: [],
+        fetchedAt: null,
+        loading: false,
+        locationMarker: null,
+        accuracyCircle: null,
+        refreshTimer: null,
+        fetchController: null,
+        toastTimer: null,
+        lastFocusedElement: null
       };
 
-      const app = document.getElementById('app');
-      const mapFrame = document.getElementById('lightningMap');
-      const mapSection = document.getElementById('mapSection');
-      const loading = document.getElementById('loading');
-      const loadingText = document.getElementById('loadingText');
-      const errorPanel = document.getElementById('errorPanel');
-      const toast = document.getElementById('toast');
-      const statusMain = document.getElementById('statusMain');
-      const statusSub = document.getElementById('statusSub');
-      const latestBtn = document.getElementById('latestBtn');
-      const hourBtn = document.getElementById('hourBtn');
-      const mapStyleSelect = document.getElementById('mapStyleSelect');
-      const circlesBtn = document.getElementById('circlesBtn');
-      const locateBtn = document.getElementById('locateBtn');
-      const fullscreenBtn = document.getElementById('fullscreenBtn');
-      const connectionBadge = document.getElementById('connectionBadge');
-      const connectionText = document.getElementById('connectionText');
-      const infoBtn = document.getElementById('infoBtn');
-      const closeSheetBtn = document.getElementById('closeSheet');
-      const backdrop = document.getElementById('sheetBackdrop');
-
-      let loadTimer = null;
-      let toastTimer = null;
-      let lastFocusedElement = null;
-      let currentMapUrl = '';
+      const app = document.getElementById("app");
+      const connectionBadge = document.getElementById("connectionBadge");
+      const connectionText = document.getElementById("connectionText");
+      const nowBtn = document.getElementById("nowBtn");
+      const hourBtn = document.getElementById("hourBtn");
+      const locationBtn = document.getElementById("locationBtn");
+      const ringsBtn = document.getElementById("ringsBtn");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const cgFilterBtn = document.getElementById("cgFilterBtn");
+      const icFilterBtn = document.getElementById("icFilterBtn");
+      const loadingPanel = document.getElementById("loadingPanel");
+      const loadingText = document.getElementById("loadingText");
+      const messagePanel = document.getElementById("messagePanel");
+      const messageTitle = document.getElementById("messageTitle");
+      const messageText = document.getElementById("messageText");
+      const statusMain = document.getElementById("statusMain");
+      const statusSub = document.getElementById("statusSub");
+      const settingsBtn = document.getElementById("settingsBtn");
+      const settingsBackdrop = document.getElementById("settingsBackdrop");
+      const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+      const clientIdInput = document.getElementById("clientIdInput");
+      const saveClientBtn = document.getElementById("saveClientBtn");
+      const clearClientBtn = document.getElementById("clearClientBtn");
+      const toast = document.getElementById("toast");
 
       function syncViewportHeight() {
         const height = window.visualViewport?.height || window.innerHeight;
-        document.documentElement.style.setProperty('--app-height', `${Math.round(height)}px`);
+        document.documentElement.style.setProperty(
+          "--app-height",
+          `${Math.round(height)}px`
+        );
       }
 
       function showToast(message) {
         toast.textContent = message;
-        toast.classList.add('show');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2800);
-      }
-
-      function formatTime(date = new Date()) {
-        return new Intl.DateTimeFormat('nb-NO', {
-          hour: '2-digit',
-          minute: '2-digit'
-        }).format(date);
-      }
-
-      function buildMapUrl() {
-        const params = new URLSearchParams({
-          interactive: '1',
-          NavigationControl: '1',
-          FullScreenControl: '1',
-          ScaleControl: '1',
-          Advertisment: '0',
-          InfoDiv: '0',
-          Cookies: '0',
-          MenuButtonDiv: '0',
-          MapStyle: String(state.style),
-          LightningCheckboxChecked: '1',
-          LightningRangeValue: String(TIME_MODES[state.timeMode].range),
-          CourseCheckboxChecked: '0',
-          CountingCheckboxChecked: '0',
-          CirclesCheckboxChecked: state.circles ? '1' : '0',
-          CirclesRangeValue: '5',
-          LinksCheckboxChecked: '0',
-          DetectorsCheckboxChecked: '0',
-          CoverageCheckboxChecked: '0',
-          DayNightCheckboxChecked: '0',
-          AudioCheckboxChecked: '0'
-        });
-
-        return `${MAP_BASE_URL}?${params.toString()}#${
-          state.zoom
-        }/${state.lat.toFixed(5)}/${state.lon.toFixed(5)}`;
-      }
-
-      function updateControls() {
-        const latest = state.timeMode === 'latest';
-        latestBtn.setAttribute('aria-pressed', String(latest));
-        hourBtn.setAttribute('aria-pressed', String(!latest));
-        mapStyleSelect.value = String(state.style);
-        circlesBtn.setAttribute('aria-pressed', String(state.circles));
-      }
-
-      function setLoading(isLoading, message = 'Laster sanntidskart â¦') {
-        app.setAttribute('aria-busy', String(isLoading));
-        loadingText.textContent = message;
-        loading.classList.toggle('hidden', !isLoading);
-      }
-
-      function hideError() {
-        errorPanel.hidden = true;
-      }
-
-      function showError() {
-        setLoading(false);
-        errorPanel.hidden = false;
-        statusMain.textContent = 'Kartet kunne ikke lastes';
-        statusSub.textContent = navigator.onLine
-          ? 'Serveren svarte ikke innen tidsfristen.'
-          : 'Telefonen er frakoblet internett.';
-      }
-
-      function loadMap({ cacheBust = false } = {}) {
-        window.clearTimeout(loadTimer);
-        hideError();
-        setLoading(true);
-        updateControls();
-
-        currentMapUrl = buildMapUrl();
-
-        if (cacheBust) {
-          const [urlWithoutHash, hash = ''] = currentMapUrl.split('#');
-          const separator = urlWithoutHash.includes('?') ? '&' : '?';
-          mapFrame.src = `${urlWithoutHash}${separator}_=${Date.now()}${hash ? `#${hash}` : ''}`;
-        } else {
-          mapFrame.src = currentMapUrl;
-        }
-
-        statusMain.textContent = TIME_MODES[state.timeMode].label;
-        statusSub.textContent = 'Kobler til Blitzortung â¦';
-
-        loadTimer = window.setTimeout(showError, LOAD_TIMEOUT_MS);
-      }
-
-      function saveMapState() {
-        storage.set('lynkart-style', state.style);
-        storage.set('lynkart-zoom', state.zoom);
-        storage.set('lynkart-lat', state.lat);
-        storage.set('lynkart-lon', state.lon);
-        storage.set('lynkart-timemode', state.timeMode);
-        storage.set('lynkart-circles', state.circles);
-      }
-
-      function setTimeMode(mode) {
-        if (!Object.hasOwn(TIME_MODES, mode) || state.timeMode === mode) return;
-        state.timeMode = mode;
-        saveMapState();
-        loadMap();
-        showToast(TIME_MODES[mode].label);
-      }
-
-      function updateConnectionStatus() {
-        const online = navigator.onLine;
-        connectionBadge.classList.toggle('offline', !online);
-        connectionText.textContent = online ? 'LIVE' : 'AV';
-        connectionBadge.setAttribute(
-          'aria-label',
-          online ? 'Internettforbindelse aktiv' : 'Ingen internettforbindelse'
+        toast.classList.add("show");
+        window.clearTimeout(state.toastTimer);
+        state.toastTimer = window.setTimeout(
+          () => toast.classList.remove("show"),
+          2800
         );
       }
 
-      function openInfo() {
-        lastFocusedElement = document.activeElement;
-        backdrop.classList.add('open');
-        backdrop.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        closeSheetBtn.focus();
+      function formatClock(date = new Date()) {
+        return new Intl.DateTimeFormat("nb-NO", {
+          hour: "2-digit",
+          minute: "2-digit"
+        }).format(date);
       }
 
-      function closeInfo() {
-        backdrop.classList.remove('open');
-        backdrop.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        lastFocusedElement?.focus();
+      function formatStrikeTime(timestamp) {
+        return new Intl.DateTimeFormat("nb-NO", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }).format(new Date(timestamp));
       }
 
-      function trapDialogFocus(event) {
-        if (!backdrop.classList.contains('open') || event.key !== 'Tab') return;
+      function ageMinutes(timestamp) {
+        return Math.max(0, (Date.now() - timestamp) / 60_000);
+      }
 
-        const focusable = [...backdrop.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        )].filter(element => !element.disabled);
+      function describeAge(timestamp) {
+        const minutes = ageMinutes(timestamp);
 
-        if (!focusable.length) return;
+        if (minutes < 1) {
+          return "under ett minutt siden";
+        }
+
+        const rounded = Math.round(minutes);
+        return `${rounded} min siden`;
+      }
+
+      function updateConnectionBadge() {
+        const online = navigator.onLine;
+        connectionBadge.classList.toggle("offline", !online);
+        connectionText.textContent = online ? "LIVE" : "AV";
+        connectionBadge.setAttribute(
+          "aria-label",
+          online ? "Internettforbindelse aktiv" : "Ingen internettforbindelse"
+        );
+      }
+
+      function setLoading(active, text = "Henter lynregistreringer â¦") {
+        state.loading = active;
+        loadingText.textContent = text;
+        loadingPanel.classList.toggle("hidden", !active);
+        refreshBtn.disabled = active;
+        app.setAttribute("aria-busy", String(active));
+      }
+
+      function showMessage(title, text) {
+        messageTitle.textContent = title;
+        messageText.textContent = text;
+        messagePanel.hidden = false;
+      }
+
+      function hideMessage() {
+        messagePanel.hidden = true;
+      }
+
+      function updateControls() {
+        const nowMode = state.timeMode === "now";
+        nowBtn.setAttribute("aria-pressed", String(nowMode));
+        hourBtn.setAttribute("aria-pressed", String(!nowMode));
+        ringsBtn.setAttribute("aria-pressed", String(state.rings));
+        cgFilterBtn.setAttribute("aria-pressed", String(state.showCg));
+        icFilterBtn.setAttribute("aria-pressed", String(state.showIc));
+      }
+
+      function saveView() {
+        const center = map.getCenter();
+        storage.set(KEYS.center, JSON.stringify([center.lat, center.lng]));
+        storage.set(KEYS.zoom, map.getZoom());
+      }
+
+      /*
+       * SATELLITTKART
+       * --------------
+       * World Imagery brukes som eneste bakgrunnskart.
+       * Reference-laget legger stedsnavn og grenser over satellittbildet.
+       */
+      const map = L.map("map", {
+        center: readSavedCenter(),
+        zoom: readSavedZoom(),
+        minZoom: 3,
+        maxZoom: 19,
+        zoomControl: false,
+        preferCanvas: true
+      });
+
+      L.control.zoom({
+        position: "bottomright"
+      }).addTo(map);
+
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          attribution:
+            "Satellitt: Esri, Maxar, Earthstar Geographics og bidragsytere"
+        }
+      ).addTo(map);
+
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        {
+          maxZoom: 19,
+          pane: "overlayPane",
+          attribution: "Stedsnavn: Esri"
+        }
+      ).addTo(map);
+
+      const strikeCanvas = L.canvas({
+        padding: 0.35,
+        tolerance: 8
+      });
+
+      const strikeLayer = L.layerGroup().addTo(map);
+      const ringLayer = L.layerGroup().addTo(map);
+
+      map.on("moveend zoomend", saveView);
+
+      /*
+       * FROST OG UALF
+       * -------------
+       * UALF-feltene vi bruker:
+       *  1: versjon
+       *  2â8: UTC-dato og nanosekunder
+       *  9: breddegrad
+       * 10: lengdegrad
+       * 11: toppstrÃ¸m i kA
+       * 13: antall sensorer
+       * 22: skyindikator, 0 = skyâbakke, 1 = i sky
+       */
+      function parseUalf(text) {
+        const rows = [];
+
+        for (const rawLine of text.split(/\r?\n/)) {
+          const line = rawLine.trim();
+
+          if (!line) {
+            continue;
+          }
+
+          const parts = line.split(/\s+/);
+
+          if (parts.length < 24) {
+            continue;
+          }
+
+          const hasVersion =
+            parts.length >= 25 &&
+            Number(parts[0]) === 0 &&
+            /^\d{4}$/.test(parts[1]);
+
+          const offset = hasVersion ? 1 : 0;
+
+          const year = Number(parts[offset]);
+          const month = Number(parts[offset + 1]);
+          const day = Number(parts[offset + 2]);
+          const hour = Number(parts[offset + 3]);
+          const minute = Number(parts[offset + 4]);
+          const second = Number(parts[offset + 5]);
+          const nanoseconds = Number(parts[offset + 6]) || 0;
+          const lat = Number(parts[offset + 7]);
+          const lon = Number(parts[offset + 8]);
+          const peakCurrent = Number(parts[offset + 9]);
+          const sensors = Number(parts[offset + 11]);
+          const cloudIndicator = Number(parts[offset + 20]);
+
+          if (
+            !Number.isFinite(year) ||
+            !Number.isFinite(month) ||
+            !Number.isFinite(day) ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            Math.abs(lat) > 90 ||
+            Math.abs(lon) > 180
+          ) {
+            continue;
+          }
+
+          const timestamp = Date.UTC(
+            year,
+            month - 1,
+            day,
+            hour,
+            minute,
+            second,
+            Math.floor(nanoseconds / 1_000_000)
+          );
+
+          if (!Number.isFinite(timestamp)) {
+            continue;
+          }
+
+          const type = cloudIndicator === 1 ? "ic" : "cg";
+
+          rows.push({
+            id: [
+              timestamp,
+              lat.toFixed(5),
+              lon.toFixed(5),
+              Number.isFinite(peakCurrent) ? peakCurrent : ""
+            ].join(":"),
+            timestamp,
+            lat,
+            lon,
+            peakCurrent: Number.isFinite(peakCurrent) ? peakCurrent : null,
+            sensors: Number.isFinite(sensors) ? sensors : null,
+            type
+          });
+        }
+
+        const unique = new Map();
+
+        for (const strike of rows) {
+          unique.set(strike.id, strike);
+        }
+
+        return [...unique.values()].sort(
+          (a, b) => b.timestamp - a.timestamp
+        );
+      }
+
+      function isoWithoutMilliseconds(date) {
+        return date.toISOString().replace(/\.\d{3}Z$/, "Z");
+      }
+
+      function currentRequestGeometry() {
+        const mapBounds = map.getBounds().pad(0.35);
+        const norway = CONFIG.norwayBounds;
+
+        const south = Math.max(mapBounds.getSouth(), norway.south);
+        const west = Math.max(mapBounds.getWest(), norway.west);
+        const north = Math.min(mapBounds.getNorth(), norway.north);
+        const east = Math.min(mapBounds.getEast(), norway.east);
+
+        if (south >= north || west >= east) {
+          return null;
+        }
+
+        return [
+          `${west.toFixed(4)} ${south.toFixed(4)}`,
+          `${east.toFixed(4)} ${south.toFixed(4)}`,
+          `${east.toFixed(4)} ${north.toFixed(4)}`,
+          `${west.toFixed(4)} ${north.toFixed(4)}`,
+          `${west.toFixed(4)} ${south.toFixed(4)}`
+        ].join(",");
+      }
+
+      function buildFrostUrl() {
+        const end = new Date();
+        const start = new Date(
+          end.getTime() - CONFIG.requestMinutes * 60_000
+        );
+        const polygon = currentRequestGeometry();
+
+        if (!polygon) {
+          return null;
+        }
+
+        const parameters = new URLSearchParams({
+          referencetime:
+            `${isoWithoutMilliseconds(start)}/${isoWithoutMilliseconds(end)}`,
+          geometry: `POLYGON((${polygon}))`
+        });
+
+        return `https://frost.met.no/lightning/v0.ualf?${parameters.toString()}`;
+      }
+
+      async function fetchWithTimeout(url, options, timeoutMs) {
+        state.fetchController?.abort();
+        state.fetchController = new AbortController();
+
+        const timeout = window.setTimeout(
+          () => state.fetchController.abort(),
+          timeoutMs
+        );
+
+        try {
+          return await fetch(url, {
+            ...options,
+            signal: state.fetchController.signal,
+            cache: "no-store"
+          });
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+
+      async function fetchLightning({ quiet = false } = {}) {
+        if (state.loading) {
+          return;
+        }
+
+        if (!state.clientId) {
+          state.strikes = [];
+          renderStrikes();
+          showMessage(
+            "Lynkartet er ikke konfigurert",
+            "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
+          );
+          statusMain.textContent = "Mangler Frost-klient-ID";
+          statusSub.textContent = "Trykk Konfigurer for Ã¥ starte.";
+          return;
+        }
+
+        if (!navigator.onLine) {
+          showMessage(
+            "Ingen internettforbindelse",
+            "Kartbakgrunnen kan vÃ¦re synlig fra hurtiglageret, men lynregistreringene kan ikke oppdateres."
+          );
+          return;
+        }
+
+        const url = buildFrostUrl();
+
+        if (!url) {
+          state.strikes = [];
+          renderStrikes();
+          hideMessage();
+          statusMain.textContent = "Utenfor dekningsomrÃ¥det";
+          statusSub.textContent = "Flytt kartet tilbake mot Norge.";
+          return;
+        }
+
+        hideMessage();
+
+        if (!quiet) {
+          setLoading(true);
+        }
+
+        try {
+          const credentials = btoa(
+            unescape(encodeURIComponent(`${state.clientId}:`))
+          );
+
+          const response = await fetchWithTimeout(
+            url,
+            {
+              headers: {
+                Authorization: `Basic ${credentials}`,
+                Accept: "text/plain"
+              }
+            },
+            CONFIG.fetchTimeoutMs
+          );
+
+          if (response.status === 404) {
+            state.strikes = [];
+            state.fetchedAt = new Date();
+            renderStrikes();
+            hideMessage();
+            statusMain.textContent = "Ingen registrerte lyn i kartomrÃ¥det";
+            statusSub.textContent = `Kontrollert ${formatClock(state.fetchedAt)}`;
+            return;
+          }
+
+          if (response.status === 401) {
+            throw new Error("UNAUTHORIZED");
+          }
+
+          if (!response.ok) {
+            throw new Error(`HTTP_${response.status}`);
+          }
+
+          const text = await response.text();
+          state.strikes = parseUalf(text);
+          state.fetchedAt = new Date();
+          hideMessage();
+          renderStrikes();
+        } catch (error) {
+          if (error.name === "AbortError") {
+            showMessage(
+              "Tjenesten svarte ikke",
+              "ForespÃ¸rselen tok for lang tid. PrÃ¸v Ã¥ oppdatere pÃ¥ nytt."
+            );
+            statusMain.textContent = "Oppdateringen tok for lang tid";
+            statusSub.textContent = "Trykk oppdateringsknappen.";
+          } else if (error.message === "UNAUTHORIZED") {
+            showMessage(
+              "Klient-ID ble avvist",
+              "Kontroller Frost-klient-ID-en i innstillingene."
+            );
+            statusMain.textContent = "Ugyldig Frost-klient-ID";
+            statusSub.textContent = "Ãpne innstillinger og kontroller ID-en.";
+          } else {
+            showMessage(
+              "Kunne ikke hente lyndata",
+              "Kontroller internettilkoblingen og Frost-klient-ID-en. En nettleser eller vertstjeneste som blokkerer API-kall kan ogsÃ¥ vÃ¦re Ã¥rsaken."
+            );
+            statusMain.textContent = "Lyndata kunne ikke lastes";
+            statusSub.textContent = "Kartets posisjon og zoom er fortsatt bevart.";
+            console.error(error);
+          }
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      function markerStyle(strike, age) {
+        const isCg = strike.type === "cg";
+        const baseColor = isCg ? "#ffbd38" : "#61caff";
+
+        let fillColor = baseColor;
+        let fillOpacity = 0.72;
+        let radius = isCg ? 6 : 5;
+
+        if (age <= 2) {
+          fillColor = "#ffffff";
+          fillOpacity = 0.98;
+          radius += 2;
+        } else if (age <= 10) {
+          fillOpacity = 0.88;
+          radius += 1;
+        } else if (age > 40) {
+          fillOpacity = 0.43;
+        } else if (age > 20) {
+          fillOpacity = 0.58;
+        }
+
+        return {
+          renderer: strikeCanvas,
+          radius,
+          color: baseColor,
+          weight: age <= 10 ? 2.4 : 1.6,
+          opacity: 0.95,
+          fillColor,
+          fillOpacity
+        };
+      }
+
+      function popupHtml(strike) {
+        const typeLabel =
+          strike.type === "cg" ? "Skyâbakke-lyn" : "Lyn i sky";
+
+        const currentText =
+          strike.peakCurrent === null
+            ? "Ikke oppgitt"
+            : `${strike.peakCurrent > 0 ? "+" : ""}${strike.peakCurrent} kA`;
+
+        const sensorText =
+          strike.sensors === null ? "Ikke oppgitt" : String(strike.sensors);
+
+        return `
+          <div class="popup-title">${typeLabel}</div>
+          <div class="popup-row">Tid: ${formatStrikeTime(strike.timestamp)}</div>
+          <div class="popup-row">Alder: ${describeAge(strike.timestamp)}</div>
+          <div class="popup-row">ToppstrÃ¸m: ${currentText}</div>
+          <div class="popup-row">Sensorer: ${sensorText}</div>
+        `;
+      }
+
+      function addAnimatedRing(strike) {
+        const icon = L.divIcon({
+          className: "",
+          html: `<div class="strike-ring ${strike.type}"></div>`,
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+
+        L.marker([strike.lat, strike.lon], {
+          icon,
+          interactive: false,
+          keyboard: false,
+          zIndexOffset: -50
+        }).addTo(ringLayer);
+      }
+
+      function renderStrikes() {
+        strikeLayer.clearLayers();
+        ringLayer.clearLayers();
+
+        const cutoffMinutes =
+          state.timeMode === "now"
+            ? CONFIG.nowMinutes
+            : CONFIG.historyMinutes;
+
+        const visible = state.strikes
+          .filter((strike) => {
+            const age = ageMinutes(strike.timestamp);
+
+            if (age < -2 || age > cutoffMinutes) {
+              return false;
+            }
+
+            if (strike.type === "cg" && !state.showCg) {
+              return false;
+            }
+
+            if (strike.type === "ic" && !state.showIc) {
+              return false;
+            }
+
+            return true;
+          })
+          .slice(0, CONFIG.maxRenderedStrikes);
+
+        let cgCount = 0;
+        let icCount = 0;
+        let ringsAdded = 0;
+
+        for (const strike of visible) {
+          const age = ageMinutes(strike.timestamp);
+
+          if (strike.type === "cg") {
+            cgCount += 1;
+          } else {
+            icCount += 1;
+          }
+
+          L.circleMarker(
+            [strike.lat, strike.lon],
+            markerStyle(strike, age)
+          )
+            .bindPopup(popupHtml(strike), {
+              maxWidth: 250,
+              closeButton: true
+            })
+            .addTo(strikeLayer);
+
+          if (
+            state.rings &&
+            age <= 5 &&
+            ringsAdded < CONFIG.maxAnimatedRings
+          ) {
+            addAnimatedRing(strike);
+            ringsAdded += 1;
+          }
+        }
+
+        const periodLabel =
+          state.timeMode === "now" ? "siste 10 min" : "siste 60 min";
+
+        if (!state.clientId) {
+          return;
+        }
+
+        if (visible.length === 0) {
+          statusMain.textContent = `Ingen synlige lyn Â· ${periodLabel}`;
+        } else {
+          statusMain.textContent =
+            `${visible.length} lyn Â· ${cgCount} bakken Â· ${icCount} i sky`;
+        }
+
+        statusSub.textContent = state.fetchedAt
+          ? `Oppdatert ${formatClock(state.fetchedAt)} Â· kartutsnittet beholdes`
+          : "Venter pÃ¥ fÃ¸rste oppdatering â¦";
+      }
+
+      function setTimeMode(mode) {
+        if (mode !== "now" && mode !== "hour") {
+          return;
+        }
+
+        state.timeMode = mode;
+        storage.set(KEYS.timeMode, mode);
+        updateControls();
+
+        // Viktig: Kartet lastes ikke pÃ¥ nytt. Bare punktlaget filtreres.
+        renderStrikes();
+
+        showToast(
+          mode === "now"
+            ? "Viser lyn fra de siste 10 minuttene"
+            : "Viser lyn fra de siste 60 minuttene"
+        );
+      }
+
+      function toggleType(type) {
+        if (type === "cg") {
+          state.showCg = !state.showCg;
+          storage.set(KEYS.showCg, state.showCg);
+        } else {
+          state.showIc = !state.showIc;
+          storage.set(KEYS.showIc, state.showIc);
+        }
+
+        updateControls();
+        renderStrikes();
+      }
+
+      function locationIcon() {
+        return L.divIcon({
+          className: "",
+          html: '<div class="position-dot"></div>',
+          iconSize: [18, 18],
+          iconAnchor: [9, 9]
+        });
+      }
+
+      function requestLocation({
+        centerMap = true,
+        announce = true
+      } = {}) {
+        return new Promise((resolve) => {
+          if (!navigator.geolocation) {
+            if (announce) {
+              showToast("Posisjon stÃ¸ttes ikke i denne nettleseren");
+            }
+            resolve(false);
+            return;
+          }
+
+          if (!window.isSecureContext) {
+            if (announce) {
+              showToast("Posisjon krever at siden Ã¥pnes via HTTPS");
+            }
+            resolve(false);
+            return;
+          }
+
+          locationBtn.disabled = true;
+
+          if (announce) {
+            showToast("Finner posisjonen din â¦");
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const lat = position.coords.latitude;
+              const lon = position.coords.longitude;
+              const accuracy = Math.max(
+                15,
+                Number(position.coords.accuracy) || 50
+              );
+
+              if (state.locationMarker) {
+                state.locationMarker.setLatLng([lat, lon]);
+              } else {
+                state.locationMarker = L.marker([lat, lon], {
+                  icon: locationIcon(),
+                  zIndexOffset: 1000,
+                  title: "Din posisjon"
+                })
+                  .bindPopup("Din omtrentlige posisjon")
+                  .addTo(map);
+              }
+
+              if (state.accuracyCircle) {
+                state.accuracyCircle
+                  .setLatLng([lat, lon])
+                  .setRadius(accuracy);
+              } else {
+                state.accuracyCircle = L.circle([lat, lon], {
+                  radius: accuracy,
+                  color: "#5da9ff",
+                  weight: 1,
+                  opacity: 0.75,
+                  fillColor: "#5da9ff",
+                  fillOpacity: 0.12,
+                  interactive: false
+                }).addTo(map);
+              }
+
+              if (centerMap) {
+                const targetZoom = Math.max(map.getZoom(), 10);
+                map.setView([lat, lon], targetZoom, {
+                  animate: true
+                });
+              }
+
+              saveView();
+              locationBtn.disabled = false;
+
+              if (announce) {
+                showToast("Kartet er sentrert pÃ¥ posisjonen din");
+              }
+
+              resolve(true);
+            },
+            (error) => {
+              locationBtn.disabled = false;
+
+              const messages = {
+                1: "Posisjonstilgang ble ikke tillatt",
+                2: "Telefonen klarte ikke Ã¥ finne posisjonen",
+                3: "PosisjonssÃ¸ket tok for lang tid"
+              };
+
+              if (announce) {
+                showToast(
+                  messages[error.code] || "Klarte ikke Ã¥ hente posisjonen"
+                );
+              }
+
+              resolve(false);
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 12_000,
+              maximumAge: 60_000
+            }
+          );
+        });
+      }
+
+      function openSettings() {
+        state.lastFocusedElement = document.activeElement;
+        clientIdInput.value = state.clientId;
+        settingsBackdrop.classList.add("open");
+        settingsBackdrop.setAttribute("aria-hidden", "false");
+        window.setTimeout(() => clientIdInput.focus(), 80);
+      }
+
+      function closeSettings() {
+        settingsBackdrop.classList.remove("open");
+        settingsBackdrop.setAttribute("aria-hidden", "true");
+        state.lastFocusedElement?.focus();
+      }
+
+      function trapModalFocus(event) {
+        if (
+          !settingsBackdrop.classList.contains("open") ||
+          event.key !== "Tab"
+        ) {
+          return;
+        }
+
+        const focusable = [
+          ...settingsBackdrop.querySelectorAll(
+            'button, a[href], input, [tabindex]:not([tabindex="-1"])'
+          )
+        ].filter((element) => !element.disabled);
+
+        if (!focusable.length) {
+          return;
+        }
 
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
@@ -976,152 +1981,198 @@
         if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (
+          !event.shiftKey &&
+          document.activeElement === last
+        ) {
           event.preventDefault();
           first.focus();
         }
       }
 
-      mapFrame.addEventListener('load', () => {
-        window.clearTimeout(loadTimer);
-        hideError();
-        window.setTimeout(() => setLoading(false), 250);
-        statusMain.textContent = TIME_MODES[state.timeMode].label;
-        statusSub.textContent = `Kart lastet ${formatTime()} Â· hvitt er nyest`;
-      });
+      function saveClientId() {
+        const value = clientIdInput.value.trim();
 
-      latestBtn.addEventListener('click', () => setTimeMode('latest'));
-      hourBtn.addEventListener('click', () => setTimeMode('hour'));
-
-      mapStyleSelect.addEventListener('change', event => {
-        state.style = Number(event.target.value);
-        saveMapState();
-        loadMap();
-        showToast(`Karttype: ${event.target.selectedOptions[0].textContent.trim()}`);
-      });
-
-      circlesBtn.addEventListener('click', () => {
-        state.circles = !state.circles;
-        saveMapState();
-        loadMap();
-        showToast(state.circles ? 'Lynringer er slÃ¥tt pÃ¥' : 'Lynringer er slÃ¥tt av');
-      });
-
-      document.getElementById('reloadBtn').addEventListener('click', () => {
-        loadMap({ cacheBust: true });
-        showToast('Kartet oppdateres');
-      });
-
-      document.getElementById('retryBtn').addEventListener('click', () => {
-        loadMap({ cacheBust: true });
-      });
-
-      document.getElementById('openDirectBtn').addEventListener('click', () => {
-        window.open(currentMapUrl || buildMapUrl(), '_blank', 'noopener,noreferrer');
-      });
-
-      locateBtn.addEventListener('click', () => {
-        if (!navigator.geolocation) {
-          showToast('Posisjon stÃ¸ttes ikke i denne nettleseren');
+        if (!value) {
+          showToast("Lim inn en Frost-klient-ID fÃ¸rst");
+          clientIdInput.focus();
           return;
         }
 
-        if (!window.isSecureContext) {
-          showToast('Posisjon krever at siden Ã¥pnes fra en sikker HTTPS-adresse');
-          return;
-        }
+        state.clientId = value;
+        storage.set(KEYS.clientId, value);
+        closeSettings();
+        hideMessage();
+        showToast("Klient-ID er lagret pÃ¥ denne enheten");
+        fetchLightning();
+      }
 
-        locateBtn.disabled = true;
-        locateBtn.setAttribute('aria-busy', 'true');
-        showToast('Finner posisjonen din â¦');
+      function clearClientId() {
+        state.clientId = "";
+        clientIdInput.value = "";
+        storage.remove(KEYS.clientId);
+        state.strikes = [];
+        renderStrikes();
+        closeSettings();
 
-        navigator.geolocation.getCurrentPosition(
-          position => {
-            state.lat = position.coords.latitude;
-            state.lon = position.coords.longitude;
-            state.zoom = 10;
-            saveMapState();
-            locateBtn.disabled = false;
-            locateBtn.removeAttribute('aria-busy');
-            loadMap();
-            showToast('Kartet er sentrert pÃ¥ posisjonen din');
-          },
-          error => {
-            locateBtn.disabled = false;
-            locateBtn.removeAttribute('aria-busy');
+        showMessage(
+          "Lynkartet er ikke konfigurert",
+          "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
+        );
 
-            const messages = {
-              1: 'Posisjonstilgang ble ikke tillatt',
-              2: 'Telefonen klarte ikke Ã¥ finne posisjonen',
-              3: 'PosisjonssÃ¸ket tok for lang tid'
-            };
+        statusMain.textContent = "Frost-klient-ID er slettet";
+        statusSub.textContent = "Satellittkartet kan fortsatt brukes.";
+        showToast("Lagret klient-ID er slettet");
+      }
 
-            showToast(messages[error.code] || 'Klarte ikke Ã¥ hente posisjonen');
-          },
-          {
-            enableHighAccuracy: true,
-            timeout: 12000,
-            maximumAge: 60000
+      function scheduleAutomaticRefresh() {
+        window.clearInterval(state.refreshTimer);
+
+        state.refreshTimer = window.setInterval(() => {
+          if (
+            document.visibilityState === "visible" &&
+            navigator.onLine &&
+            state.clientId
+          ) {
+            fetchLightning({ quiet: true });
           }
+        }, CONFIG.refreshIntervalMs);
+      }
+
+      nowBtn.addEventListener("click", () => setTimeMode("now"));
+      hourBtn.addEventListener("click", () => setTimeMode("hour"));
+
+      ringsBtn.addEventListener("click", () => {
+        state.rings = !state.rings;
+        storage.set(KEYS.rings, state.rings);
+        updateControls();
+        renderStrikes();
+
+        showToast(
+          state.rings
+            ? "Lynringene er slÃ¥tt pÃ¥"
+            : "Lynringene er slÃ¥tt av"
         );
       });
 
-      fullscreenBtn.addEventListener('click', async () => {
-        try {
-          if (document.fullscreenElement) {
-            await document.exitFullscreen();
-            return;
-          }
+      cgFilterBtn.addEventListener("click", () => toggleType("cg"));
+      icFilterBtn.addEventListener("click", () => toggleType("ic"));
 
-          if (mapSection.requestFullscreen) {
-            await mapSection.requestFullscreen();
-          } else if (mapSection.webkitRequestFullscreen) {
-            mapSection.webkitRequestFullscreen();
-          } else {
-            showToast('Bruk Safari-menyen eller legg siden pÃ¥ Hjem-skjermen for fullskjerm');
-          }
-        } catch {
-          showToast('Fullskjerm ble ikke tilgjengelig');
+      locationBtn.addEventListener("click", async () => {
+        const found = await requestLocation({
+          centerMap: true,
+          announce: true
+        });
+
+        if (found && state.clientId) {
+          fetchLightning({ quiet: true });
         }
       });
 
-      infoBtn.addEventListener('click', openInfo);
-      closeSheetBtn.addEventListener('click', closeInfo);
-      backdrop.addEventListener('click', event => {
-        if (event.target === backdrop) closeInfo();
+      refreshBtn.addEventListener("click", () => {
+        fetchLightning();
       });
 
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && backdrop.classList.contains('open')) {
-          closeInfo();
+      settingsBtn.addEventListener("click", openSettings);
+      document
+        .getElementById("messageSettingsBtn")
+        .addEventListener("click", openSettings);
+      document
+        .getElementById("messageRetryBtn")
+        .addEventListener("click", () => fetchLightning());
+
+      closeSettingsBtn.addEventListener("click", closeSettings);
+      saveClientBtn.addEventListener("click", saveClientId);
+      clearClientBtn.addEventListener("click", clearClientId);
+
+      clientIdInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          saveClientId();
         }
-        trapDialogFocus(event);
       });
 
-      window.addEventListener('offline', () => {
-        updateConnectionStatus();
-        showToast('Ingen internettforbindelse');
-        statusSub.textContent = 'Kartet kan ikke oppdateres uten internett.';
+      settingsBackdrop.addEventListener("click", (event) => {
+        if (event.target === settingsBackdrop) {
+          closeSettings();
+        }
       });
 
-      window.addEventListener('online', () => {
-        updateConnectionStatus();
-        showToast('Internettforbindelsen er tilbake');
-        loadMap({ cacheBust: true });
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          settingsBackdrop.classList.contains("open")
+        ) {
+          closeSettings();
+        }
+
+        trapModalFocus(event);
       });
 
-      window.addEventListener('resize', syncViewportHeight);
-      window.visualViewport?.addEventListener('resize', syncViewportHeight);
-      window.visualViewport?.addEventListener('scroll', syncViewportHeight);
+      window.addEventListener("online", () => {
+        updateConnectionBadge();
+        showToast("Internettforbindelsen er tilbake");
 
-      document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) syncViewportHeight();
+        if (state.clientId) {
+          fetchLightning({ quiet: true });
+        }
       });
 
-      syncViewportHeight();
-      updateConnectionStatus();
-      updateControls();
-      loadMap();
+      window.addEventListener("offline", () => {
+        updateConnectionBadge();
+        showToast("Ingen internettforbindelse");
+        statusSub.textContent =
+          "Lynregistreringene kan ikke oppdateres uten internett.";
+      });
+
+      window.addEventListener("resize", syncViewportHeight);
+      window.visualViewport?.addEventListener(
+        "resize",
+        syncViewportHeight
+      );
+
+      document.addEventListener("visibilitychange", () => {
+        syncViewportHeight();
+
+        if (
+          document.visibilityState === "visible" &&
+          state.clientId &&
+          (!state.fetchedAt ||
+            Date.now() - state.fetchedAt.getTime() > 2 * 60_000)
+        ) {
+          fetchLightning({ quiet: true });
+        }
+      });
+
+      async function start() {
+        syncViewportHeight();
+        updateConnectionBadge();
+        updateControls();
+        scheduleAutomaticRefresh();
+
+        /*
+         * FÃ¸rste Ã¥pning:
+         * Nettleseren spÃ¸r om posisjon. Etter at brukeren har svart,
+         * Ã¥pnes Frost-oppsettet dersom klient-ID mangler.
+         */
+        await requestLocation({
+          centerMap: true,
+          announce: false
+        });
+
+        if (!state.clientId) {
+          showMessage(
+            "Lynkartet er ikke konfigurert",
+            "Legg inn en gratis Frost-klient-ID for Ã¥ hente lynregistreringer."
+          );
+          statusMain.textContent = "Satellittkartet er klart";
+          statusSub.textContent = "Legg inn Frost-klient-ID for Ã¥ vise lyn.";
+          window.setTimeout(openSettings, 250);
+        } else {
+          fetchLightning();
+        }
+      }
+
+      start();
     })();
   </script>
 </body>

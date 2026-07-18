@@ -4,113 +4,300 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <meta name="theme-color" content="#07111f">
+  <meta name="color-scheme" content="dark">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Lynkart">
+  <meta name="description" content="Mobiltilpasset sanntidskart for lynnedslag fra Blitzortung-nettverket.">
   <title>Lynkart Norge</title>
-  
-  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' width='180' height='180'><rect width='180' height='180' rx='40' fill='%2307111f'/><path d='M105 25 L45 105 L90 105 L75 165 L145 85 L95 85 Z' fill='%23ffd84d' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/></svg>">
-  
+
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADC0lEQVR42u3dMVICURAEUKCswhQvgBm38bDcxswTGBsamagEsPC358/rE1jWq+lmQdnuD8eNyH/Z+RUIHAKHwCFwCBwCh8AhcAgcAocIHAKHwCFwCBwCh8AhcHTO1+cHHHJRxsQ+4Fia55dXOKRRocBBBhxkwGFwwOFswBEu4/0NDukrA47r00YGHKYGHAoFDjLgMDXgSJ4ap/Nm9idgcCgUOMiAw9SAY72pAQcZzgYcZMBhasBhasARUCg9noDBYWrAYWrAYWrAoVDgUChwKBQ4FAocPWR0eMjRfnPcION0djlMDemHw9SAgww4hk0NOEwN6YhDocBBBhxrTY02H/PpgsPUgEOhwEEGHFlTAw5TQ1rgUChwkAGHqQFH+tRo9gRsNhwKBQ4y4DA14EifGnAoFJkQBxlwmBpwmBpw1CuUfk/ApqgVhQKHQhmfJ4VSVOSAjtuRIVNdjhVk5EAc+D8gil2O7lPjR8aY1027kjJ6FspYGZVwkDFYRsFBSsbA1MDRemqsJKMGDq9dNys9ud+RUeJsrJIim8PUgMPUyJERjaN1oQTIyMVBxibg4yPZm4MMOEyNQBmJOPoWSpiMOBxkRH1MNXJzkAGHqZEsIwhH00IJlpGCg4zMHzBpc7R8AyX5D6XWx9F8aiRnuz8c4Rh9t+ILJfilrKnhcgRt4WFno44Ml8PNgIMMOMiAo9rgqCnD5XAz4CADDjLgqDA46stwOdwMONbIBP+XsimOB3ZKhbdb4VAocJABBxlw1BwcM8pwOciAgww4yIAjY3DMLsPlIAMOMuAY0SltZLgcN6bJl73BccvZaBI4FAocCwdHPxkuBxlwkAEHGXCMGhy9ZbgcZMBBBhxkwPHIwUGGy0EGHGTAcb8XsWS4HBfPhsChUOAgA47bBwcZLgcZcJABBxlwPGpwkAGHmwEHGXAs7xQy4HAz4CADjvuFDDj+DA5vty7InF8A+OvrSJ0Nl0OhwEEGHMs7hQw4yIDjmh4hw6sVcTkEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4vMNyQGZdiNJzbgAAAAASUVORK5CYII=">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADC0lEQVR42u3dMVICURAEUKCswhQvgBm38bDcxswTGBsamagEsPC358/rE1jWq+lmQdnuD8eNyH/Z+RUIHAKHwCFwCBwCh8AhcAgcAocIHAKHwCFwCBwCh8AhcHTO1+cHHHJRxsQ+4Fia55dXOKRRocBBBhxkwGFwwOFswBEu4/0NDukrA47r00YGHKYGHAoFDjLgMDXgSJ4ap/Nm9idgcCgUOMiAw9SAY72pAQcZzgYcZMBhasBhasARUCg9noDBYWrAYWrAYWrAoVDgUChwKBQ4FAocPWR0eMjRfnPcION0djlMDemHw9SAgww4hk0NOEwN6YhDocBBBhxrTY02H/PpgsPUgEOhwEEGHFlTAw5TQ1rgUChwkAGHqQFH+tRo9gRsNhwKBQ4y4DA14EifGnAoFJkQBxlwmBpwmBpw1CuUfk/ApqgVhQKHQhmfJ4VSVOSAjtuRIVNdjhVk5EAc+D8gil2O7lPjR8aY1027kjJ6FspYGZVwkDFYRsFBSsbA1MDRemqsJKMGDq9dNys9ud+RUeJsrJIim8PUgMPUyJERjaN1oQTIyMVBxibg4yPZm4MMOEyNQBmJOPoWSpiMOBxkRH1MNXJzkAGHqZEsIwhH00IJlpGCg4zMHzBpc7R8AyX5D6XWx9F8aiRnuz8c4Rh9t+ILJfilrKnhcgRt4WFno44Ml8PNgIMMOMiAo9rgqCnD5XAz4CADDjLgqDA46stwOdwMONbIBP+XsimOB3ZKhbdb4VAocJABBxlw1BwcM8pwOciAgww4yIAjY3DMLsPlIAMOMuAY0SltZLgcN6bJl73BccvZaBI4FAocCwdHPxkuBxlwkAEHGXCMGhy9ZbgcZMBBBhxkwPHIwUGGy0EGHGTAcb8XsWS4HBfPhsChUOAgA47bBwcZLgcZcJABBxlwPGpwkAGHmwEHGXAs7xQy4HAz4CADjvuFDDj+DA5vty7InF8A+OvrSJ0Nl0OhwEEGHMs7hQw4yIDjmh4hw6sVcTkEDoFD4BA4BA6BQwQOgUPgEDgEDoFD4vMNyQGZdiNJzbgAAAAASUVORK5CYII=">
+
   <style>
     :root {
       color-scheme: dark;
       --bg: #07111f;
-      --panel: rgba(8, 20, 35, .92);
-      --panel-2: rgba(16, 32, 51, .92);
-      --line: rgba(255, 255, 255, .13);
+      --panel: rgba(8, 20, 35, .94);
+      --panel-solid: #0d1b2b;
+      --panel-2: #102033;
+      --line: rgba(255, 255, 255, .14);
       --text: #f5f8fc;
       --muted: #a8b6c8;
       --accent: #ffd84d;
-      --danger: #ff6b6b;
+      --success: #3edc8d;
+      --danger: #ff7b7b;
+      --focus: #8bc6ff;
       --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --app-height: 100dvh;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--bg); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; }
-    button { font: inherit; border: 0; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      min-height: -webkit-fill-available;
+      overscroll-behavior: none;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
 
     .app {
-      height: 100dvh;
+      width: 100%;
+      height: var(--app-height);
       min-height: 100%;
       display: grid;
       grid-template-rows: auto auto minmax(0, 1fr) auto;
       background: var(--bg);
     }
 
+    .app[aria-busy="true"] .live-dot {
+      background: var(--accent);
+    }
+
     header {
-      padding: calc(10px + var(--safe-top)) 14px 10px;
+      padding:
+        calc(10px + var(--safe-top))
+        calc(14px + var(--safe-right))
+        10px
+        calc(14px + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: linear-gradient(180deg, rgba(7,17,31,.98), rgba(7,17,31,.92));
+      background: linear-gradient(180deg, rgba(7,17,31,.99), rgba(7,17,31,.93));
       border-bottom: 1px solid var(--line);
       z-index: 5;
     }
 
-    .brand { min-width: 0; }
-    h1 { font-size: 19px; line-height: 1.05; margin: 0; letter-spacing: -.02em; }
-    .subtitle { font-size: 12px; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.05;
+      letter-spacing: -.025em;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .live {
       flex: 0 0 auto;
+      min-width: 67px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
       padding: 7px 10px;
+      border: 1px solid rgba(62,220,141,.3);
       border-radius: 999px;
-      background: rgba(62, 220, 141, .11);
-      border: 1px solid rgba(62, 220, 141, .28);
-      color: #9ff3c9;
+      background: rgba(62,220,141,.11);
+      color: #a6f4cd;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: .02em;
     }
+
+    .live.offline {
+      border-color: rgba(255,123,123,.3);
+      background: rgba(255,123,123,.1);
+      color: #ffc0c0;
+    }
+
     .live-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #3edc8d;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
       box-shadow: 0 0 0 0 rgba(62,220,141,.55);
       animation: pulse 1.8s infinite;
     }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(62,220,141,0); } 100% { box-shadow: 0 0 0 0 rgba(62,220,141,0); } }
 
-    .toolbar {
-      display: flex;
-      align-items: center;
+    .offline .live-dot {
+      background: var(--danger);
+      animation: none;
+      box-shadow: none;
+    }
+
+    @keyframes pulse {
+      70% { box-shadow: 0 0 0 7px rgba(62,220,141,0); }
+      100% { box-shadow: 0 0 0 0 rgba(62,220,141,0); }
+    }
+
+    .controls {
+      padding: 8px calc(10px + var(--safe-right)) 8px calc(10px + var(--safe-left));
+      display: grid;
       gap: 8px;
-      padding: 9px 10px;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
       background: var(--panel);
       border-bottom: 1px solid var(--line);
       z-index: 4;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    .toolbar::-webkit-scrollbar { display: none; }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+
+    .control-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .segmented {
+      flex: 0 0 auto;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 3px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .segment,
+    .tool,
+    .map-select {
+      min-height: 40px;
+      border-radius: 9px;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 720;
+    }
+
+    .segment {
+      padding: 8px 11px;
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .segment[aria-pressed="true"] {
+      background: var(--accent);
+      color: #171300;
+      box-shadow: 0 1px 0 rgba(255,255,255,.25) inset;
+    }
 
     .tool {
       flex: 0 0 auto;
-      border: 1px solid var(--line);
-      color: var(--text);
-      background: var(--panel-2);
-      border-radius: 11px;
-      padding: 9px 11px;
-      min-height: 40px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      font-weight: 650;
-      font-size: 13px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      white-space: nowrap;
+      scroll-snap-align: start;
     }
-    .tool:active { transform: scale(.98); }
-    .tool.active {
-      color: #171300;
-      background: var(--accent);
-      border-color: rgba(255,216,77,.75);
-    }
-    .tool.secondary { color: #dbe6f2; }
 
-    .map-wrap { position: relative; min-height: 0; background: #101820; }
+    .tool[aria-pressed="true"] {
+      border-color: rgba(255,216,77,.5);
+      background: rgba(255,216,77,.14);
+      color: #ffe991;
+    }
+
+    .tool:active,
+    .segment:active {
+      transform: scale(.98);
+    }
+
+    .tool:disabled {
+      opacity: .55;
+      cursor: default;
+    }
+
+    .map-select-wrap {
+      position: relative;
+      flex: 0 0 auto;
+    }
+
+    .map-select {
+      max-width: 160px;
+      padding: 8px 32px 8px 11px;
+      border: 1px solid var(--line);
+      appearance: none;
+      -webkit-appearance: none;
+      background: var(--panel-2);
+    }
+
+    .map-select-wrap::after {
+      content: "â";
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-56%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .map-wrap {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+      background: #101820;
+      isolation: isolate;
+    }
+
     iframe {
       display: block;
       width: 100%;
@@ -119,30 +306,95 @@
       background: #101820;
     }
 
-    .loading {
+    .loading,
+    .error-panel {
       position: absolute;
       inset: 0;
-      z-index: 2;
+      z-index: 3;
       display: grid;
       place-items: center;
+      padding: 24px;
       background: #0b1624;
-      transition: opacity .25s ease;
+      transition: opacity .24s ease, visibility .24s ease;
+    }
+
+    .loading.hidden,
+    .error-panel[hidden] {
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
-    .loading.hidden { opacity: 0; }
+
+    .loading-box,
+    .error-box {
+      width: min(340px, 100%);
+      text-align: center;
+    }
+
     .spinner {
-      width: 34px; height: 34px; border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 13px;
       border: 3px solid rgba(255,255,255,.16);
       border-top-color: var(--accent);
+      border-radius: 50%;
       animation: spin .8s linear infinite;
-      margin: 0 auto 12px;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .loading p { margin: 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading p,
+    .error-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .error-icon {
+      margin-bottom: 10px;
+      font-size: 36px;
+    }
+
+    .error-box h2 {
+      margin: 0 0 7px;
+      font-size: 18px;
+    }
+
+    .error-actions {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .error-actions button {
+      min-height: 42px;
+      padding: 9px;
+      border-radius: 11px;
+      font-weight: 800;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #171300;
+    }
+
+    .secondary-button {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+    }
 
     .statusbar {
-      min-height: calc(43px + var(--safe-bottom));
-      padding: 8px 12px calc(8px + var(--safe-bottom));
+      min-height: calc(48px + var(--safe-bottom));
+      padding:
+        8px
+        calc(12px + var(--safe-right))
+        calc(8px + var(--safe-bottom))
+        calc(12px + var(--safe-left));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -152,155 +404,444 @@
       color: var(--muted);
       font-size: 11px;
       z-index: 5;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    .statusbar strong { color: var(--text); }
-    .status-text { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .status-text {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .status-main {
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-sub {
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .info-btn {
       flex: 0 0 auto;
+      min-height: 34px;
+      padding: 7px 10px;
       border: 1px solid var(--line);
+      border-radius: 9px;
       background: rgba(255,255,255,.06);
       color: var(--text);
-      border-radius: 9px;
-      padding: 7px 9px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(0,0,0,.48);
       display: none;
       align-items: flex-end;
+      background: rgba(0,0,0,.56);
     }
-    .sheet-backdrop.open { display: flex; }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
     .sheet {
       width: 100%;
-      max-height: 82dvh;
+      max-height: 84dvh;
       overflow: auto;
-      padding: 12px 18px calc(20px + var(--safe-bottom));
-      background: #0d1b2b;
-      border-radius: 20px 20px 0 0;
-      box-shadow: 0 -15px 50px rgba(0,0,0,.45);
+      overscroll-behavior: contain;
+      padding:
+        12px
+        calc(18px + var(--safe-right))
+        calc(20px + var(--safe-bottom))
+        calc(18px + var(--safe-left));
       border-top: 1px solid var(--line);
+      border-radius: 20px 20px 0 0;
+      background: var(--panel-solid);
+      box-shadow: 0 -15px 50px rgba(0,0,0,.45);
+      animation: sheet-in .2s ease-out;
     }
-    .handle { width: 42px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.25); margin: 0 auto 15px; }
-    .sheet h2 { margin: 0 0 12px; font-size: 20px; }
-    .sheet p { margin: 0 0 12px; color: #c4d0dd; line-height: 1.45; font-size: 14px; }
+
+    @keyframes sheet-in {
+      from { transform: translateY(16px); opacity: .7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .handle {
+      width: 42px;
+      height: 5px;
+      margin: 0 auto 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.25);
+    }
+
+    .sheet h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .sheet h3 {
+      margin: 18px 0 7px;
+      font-size: 15px;
+    }
+
+    .sheet p {
+      margin: 0 0 12px;
+      color: #c4d0dd;
+      font-size: 14px;
+      line-height: 1.48;
+    }
+
+    .notice {
+      padding: 12px;
+      border: 1px solid rgba(255,216,77,.25);
+      border-radius: 12px;
+      background: rgba(255,216,77,.08);
+    }
+
+    .warning {
+      padding: 12px;
+      border: 1px solid rgba(255,123,123,.24);
+      border-radius: 12px;
+      background: rgba(255,123,123,.08);
+    }
+
     .close {
       width: 100%;
+      min-height: 45px;
       margin-top: 8px;
-      border-radius: 12px;
       padding: 12px;
+      border-radius: 12px;
       background: var(--accent);
       color: #171300;
-      font-weight: 800;
+      font-weight: 850;
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(58px + var(--safe-bottom));
-      transform: translate(-50%, 20px);
+      bottom: calc(62px + var(--safe-bottom));
       z-index: 30;
       max-width: calc(100% - 30px);
       padding: 10px 13px;
-      border-radius: 11px;
-      background: rgba(13,27,43,.97);
       border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(13,27,43,.98);
       color: var(--text);
+      box-shadow: 0 12px 32px rgba(0,0,0,.36);
       font-size: 13px;
-      box-shadow: 0 12px 32px rgba(0,0,0,.35);
-      opacity: 0;
-      pointer-events: none;
-      transition: .2s ease;
       text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 18px);
+      transition: opacity .2s ease, transform .2s ease;
+      pointer-events: none;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 390px) {
+      .subtitle {
+        max-width: 210px;
+      }
+
+      .tool .optional-label {
+        display: none;
+      }
+    }
 
     @media (min-width: 800px) {
-      .app { max-width: 1100px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+      .app {
+        max-width: 1100px;
+        margin: 0 auto;
+        border-right: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .sheet {
+        max-width: 720px;
+        margin: 0 auto;
+        border-right: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
-  <main class="app">
+  <main class="app" id="app" aria-busy="true">
     <header>
       <div class="brand">
-        <h1>⚡ Lynkart</h1>
+        <h1>â¡ Lynkart</h1>
         <div class="subtitle">Sanntidsregistreringer over Norge og Europa</div>
       </div>
-      <div class="live"><span class="live-dot"></span>LIVE</div>
+      <div class="live" id="connectionBadge" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="connectionText">LIVE</span>
+      </div>
     </header>
 
-    <nav class="toolbar" aria-label="Kartvalg">
-      <button class="tool active" id="timeToggleBtn" type="button">🟢 Sanntid / Live</button>
-      <button class="tool secondary" id="locateBtn" type="button">◎ Min posisjon</button>
-      <button class="tool secondary" id="reloadBtn" type="button">↻ Oppdater</button>
-    </nav>
+    <section class="controls" aria-label="Kartinnstillinger">
+      <div class="control-row">
+        <div class="segmented" role="group" aria-label="Tidsperiode">
+          <button class="segment" id="latestBtn" type="button" aria-pressed="true">
+            ð¢ Nyeste
+          </button>
+          <button class="segment" id="hourBtn" type="button" aria-pressed="false">
+            â± 60 min
+          </button>
+        </div>
 
-    <section class="map-wrap" id="mapSection">
-      <div class="loading" id="loading">
-        <div>
-          <div class="spinner"></div>
-          <p>Laster sanntidskart …</p>
+        <label class="map-select-wrap">
+          <span class="sr-only">Velg karttype</span>
+          <select class="map-select" id="mapStyleSelect" aria-label="Karttype">
+            <option value="1">ð° Satellitt</option>
+            <option value="0">ðº Standard</option>
+            <option value="3">â° Terreng</option>
+            <option value="2">ð MÃ¸rkt</option>
+          </select>
+        </label>
+
+        <button class="tool" id="circlesBtn" type="button" aria-pressed="true">
+          â <span class="optional-label">Lynringer</span>
+        </button>
+
+        <button class="tool" id="locateBtn" type="button">
+          â <span class="optional-label">Min posisjon</span>
+        </button>
+
+        <button class="tool" id="fullscreenBtn" type="button">
+          â¶ <span class="optional-label">Fullskjerm</span>
+        </button>
+
+        <button class="tool" id="reloadBtn" type="button" aria-label="Oppdater kartet">
+          â» <span class="optional-label">Oppdater</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="map-wrap" id="mapSection" aria-label="Lynkart">
+      <div class="loading" id="loading" role="status" aria-live="polite">
+        <div class="loading-box">
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="loadingText">Laster sanntidskart â¦</p>
         </div>
       </div>
+
+      <div class="error-panel" id="errorPanel" hidden>
+        <div class="error-box">
+          <div class="error-icon" aria-hidden="true">â ï¸</div>
+          <h2>Kartet svarer ikke</h2>
+          <p>Kontroller internettforbindelsen, eller Ã¥pne Blitzortung-kartet direkte.</p>
+          <div class="error-actions">
+            <button class="primary" id="retryBtn" type="button">PrÃ¸v igjen</button>
+            <button class="secondary-button" id="openDirectBtn" type="button">Ãpne direkte</button>
+          </div>
+        </div>
+      </div>
+
       <iframe
         id="lightningMap"
         title="Sanntidskart over lynnedslag"
-        allow="geolocation; fullscreen">
+        allow="geolocation; fullscreen"
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin">
       </iframe>
     </section>
 
     <footer class="statusbar">
-      <div class="status-text"><strong>Bølger:</strong> sirkler illustrerer lydbølger i spredning</div>
-      <button class="info-btn" id="infoBtn" type="button">Info</button>
+      <div class="status-text" aria-live="polite">
+        <div class="status-main" id="statusMain">Laster kart â¦</div>
+        <div class="status-sub" id="statusSub">Hvitt er nyest; mÃ¸rkere rÃ¸dt er eldre registreringer.</div>
+      </div>
+      <button class="info-btn" id="infoBtn" type="button" aria-haspopup="dialog">
+        Info
+      </button>
     </footer>
   </main>
 
-  <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-    <div class="sheet">
-      <div class="handle"></div>
+  <div
+    class="sheet-backdrop"
+    id="sheetBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="infoTitle"
+    aria-hidden="true">
+    <article class="sheet">
+      <div class="handle" aria-hidden="true"></div>
       <h2 id="infoTitle">Om lynkartet</h2>
-      <p>Kartet henter direkte satellittdata og sanntidsregistreringer fra det frivillige Blitzortung-nettverket.</p>
-      <p><strong>Sanntid / Live:</strong> Viser kun de ferskeste lynnedslagene som skjer akkurat nå på sekundet.</p>
-      <p><strong>Siste time:</strong> Akkumulerer og samler alle lynnedslag som har truffet i løpet av de siste 60 minuttene.</p>
+
+      <p>
+        Lynregistreringene kommer fra Blitzortungs frivillige, landbaserte
+        mÃ¥lenettverk. Satellitt, standardkart og terreng er bare ulike
+        bakgrunnskart.
+      </p>
+
+      <h3>Tidsvalg</h3>
+      <p>
+        <strong>Nyeste</strong> viser kartets korteste tilgjengelige
+        tidsperiode. <strong>60 min</strong> viser registreringene fra den
+        siste timen.
+      </p>
+
+      <h3>Lynringer</h3>
+      <p>
+        Ringene er en visuell animasjon rundt nye registreringer. De er ikke
+        en presis beregning av hvor tordenlyden befinner seg.
+      </p>
+
+      <p class="notice">
+        <strong>Skyâbakke og skyâsky:</strong> Den Ã¥pne Blitzortung-visningen
+        gir ikke et pÃ¥litelig filter for Ã¥ skille disse typene. Kartet viser
+        derfor registrerte utladninger samlet.
+      </p>
+
+      <p class="warning">
+        <strong>Sikkerhet:</strong> Kartet er veiledende og kan inneholde
+        forsinkelser eller posisjonsfeil. Det skal ikke brukes alene for Ã¥
+        beskytte mennesker, bÃ¥ter, luftfart eller utstyr.
+      </p>
+
+      <p>
+        For en app-lignende visning pÃ¥ iPhone: Ã¥pne siden i Safari, trykk
+        <strong>Del</strong> og velg <strong>Legg til pÃ¥ Hjem-skjermen</strong>.
+      </p>
+
       <button class="close" id="closeSheet" type="button">Lukk</button>
-    </div>
+    </article>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
+      'use strict';
+
+      const MAP_BASE_URL = 'https://map.blitzortung.org/index.php';
+      const LOAD_TIMEOUT_MS = 15000;
+
+      /*
+       * Blitzortungs dokumenterte omrÃ¥de er 0â23.
+       * Verdi 11 tilsvarer 60 minutter i dagens kart.
+       * "Nyeste" bruker den korteste stabile visningen vi kan sette via URL.
+       */
+      const TIME_MODES = {
+        latest: { range: 1, label: 'Nyeste registreringer' },
+        hour: { range: 11, label: 'Siste 60 minutter' }
+      };
+
+      const DEFAULTS = {
+        style: 1,
+        zoom: 7,
+        lat: 59.02,
+        lon: 10.03,
+        timeMode: 'latest',
+        circles: true
+      };
+
+      const storage = {
+        get(key, fallback) {
+          try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : value;
+          } catch {
+            return fallback;
+          }
+        },
+        set(key, value) {
+          try {
+            localStorage.setItem(key, String(value));
+          } catch {
+            // Privat modus eller blokkert lagring skal ikke stoppe kartet.
+          }
+        }
+      };
+
+      const numberFromStorage = (key, fallback, min, max) => {
+        const value = Number(storage.get(key, fallback));
+        return Number.isFinite(value) && value >= min && value <= max
+          ? value
+          : fallback;
+      };
+
+      const savedTimeMode = storage.get('lynkart-timemode', DEFAULTS.timeMode);
+      const state = {
+        style: numberFromStorage('lynkart-style', DEFAULTS.style, 0, 3),
+        zoom: numberFromStorage('lynkart-zoom', DEFAULTS.zoom, 1, 18),
+        lat: numberFromStorage('lynkart-lat', DEFAULTS.lat, -90, 90),
+        lon: numberFromStorage('lynkart-lon', DEFAULTS.lon, -180, 180),
+        timeMode: Object.hasOwn(TIME_MODES, savedTimeMode)
+          ? savedTimeMode
+          : DEFAULTS.timeMode,
+        circles: storage.get('lynkart-circles', String(DEFAULTS.circles)) !== 'false'
+      };
+
+      const app = document.getElementById('app');
       const mapFrame = document.getElementById('lightningMap');
+      const mapSection = document.getElementById('mapSection');
       const loading = document.getElementById('loading');
+      const loadingText = document.getElementById('loadingText');
+      const errorPanel = document.getElementById('errorPanel');
       const toast = document.getElementById('toast');
+      const statusMain = document.getElementById('statusMain');
+      const statusSub = document.getElementById('statusSub');
+      const latestBtn = document.getElementById('latestBtn');
+      const hourBtn = document.getElementById('hourBtn');
+      const mapStyleSelect = document.getElementById('mapStyleSelect');
+      const circlesBtn = document.getElementById('circlesBtn');
+      const locateBtn = document.getElementById('locateBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const connectionBadge = document.getElementById('connectionBadge');
+      const connectionText = document.getElementById('connectionText');
       const infoBtn = document.getElementById('infoBtn');
       const closeSheetBtn = document.getElementById('closeSheet');
       const backdrop = document.getElementById('sheetBackdrop');
-      const timeToggleBtn = document.getElementById('timeToggleBtn');
 
-      const state = {
-        style: 1, 
-        zoom: Number(localStorage.getItem('lynkart-zoom') || 7),
-        lat: Number(localStorage.getItem('lynkart-lat') || 59.02),
-        lon: Number(localStorage.getItem('lynkart-lon') || 10.03),
-        timeMode: localStorage.getItem('lynkart-timemode') || 'live' // 'live' eller 'hour'
-      };
+      let loadTimer = null;
+      let toastTimer = null;
+      let lastFocusedElement = null;
+      let currentMapUrl = '';
+
+      function syncViewportHeight() {
+        const height = window.visualViewport?.height || window.innerHeight;
+        document.documentElement.style.setProperty('--app-height', `${Math.round(height)}px`);
+      }
 
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add('show');
-        clearTimeout(showToast.timer);
-        showToast.timer = setTimeout(() => toast.classList.remove('show'), 2600);
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2800);
       }
 
-      function mapUrl() {
-        // '0' = Kun helt ferske lyn (Live), '1' = Siste 60 minutter
-        const rangeValue = state.timeMode === 'hour' ? '1' : '0';
-        
+      function formatTime(date = new Date()) {
+        return new Intl.DateTimeFormat('nb-NO', {
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(date);
+      }
+
+      function buildMapUrl() {
         const params = new URLSearchParams({
           interactive: '1',
           NavigationControl: '1',
@@ -310,92 +851,276 @@
           InfoDiv: '0',
           Cookies: '0',
           MenuButtonDiv: '0',
-          MapStyle: String(state.style), 
-          MapType: '1', 
+          MapStyle: String(state.style),
           LightningCheckboxChecked: '1',
-          LightningRangeValue: rangeValue,
+          LightningRangeValue: String(TIME_MODES[state.timeMode].range),
           CourseCheckboxChecked: '0',
           CountingCheckboxChecked: '0',
-          CirclesCheckboxChecked: '1', 
+          CirclesCheckboxChecked: state.circles ? '1' : '0',
+          CirclesRangeValue: '5',
           LinksCheckboxChecked: '0',
           DetectorsCheckboxChecked: '0',
           CoverageCheckboxChecked: '0',
           DayNightCheckboxChecked: '0',
           AudioCheckboxChecked: '0'
         });
-        return `https://map.blitzortung.org/index.php?${params.toString()}#${state.zoom}/${state.lat.toFixed(4)}/${state.lon.toFixed(4)}`;
+
+        return `${MAP_BASE_URL}?${params.toString()}#${
+          state.zoom
+        }/${state.lat.toFixed(5)}/${state.lon.toFixed(5)}`;
       }
 
-      function updateUIControls() {
-        if (state.timeMode === 'hour') {
-          timeToggleBtn.classList.remove('active');
-          timeToggleBtn.innerHTML = '⏱️ Siste time';
+      function updateControls() {
+        const latest = state.timeMode === 'latest';
+        latestBtn.setAttribute('aria-pressed', String(latest));
+        hourBtn.setAttribute('aria-pressed', String(!latest));
+        mapStyleSelect.value = String(state.style);
+        circlesBtn.setAttribute('aria-pressed', String(state.circles));
+      }
+
+      function setLoading(isLoading, message = 'Laster sanntidskart â¦') {
+        app.setAttribute('aria-busy', String(isLoading));
+        loadingText.textContent = message;
+        loading.classList.toggle('hidden', !isLoading);
+      }
+
+      function hideError() {
+        errorPanel.hidden = true;
+      }
+
+      function showError() {
+        setLoading(false);
+        errorPanel.hidden = false;
+        statusMain.textContent = 'Kartet kunne ikke lastes';
+        statusSub.textContent = navigator.onLine
+          ? 'Serveren svarte ikke innen tidsfristen.'
+          : 'Telefonen er frakoblet internett.';
+      }
+
+      function loadMap({ cacheBust = false } = {}) {
+        window.clearTimeout(loadTimer);
+        hideError();
+        setLoading(true);
+        updateControls();
+
+        currentMapUrl = buildMapUrl();
+
+        if (cacheBust) {
+          const [urlWithoutHash, hash = ''] = currentMapUrl.split('#');
+          const separator = urlWithoutHash.includes('?') ? '&' : '?';
+          mapFrame.src = `${urlWithoutHash}${separator}_=${Date.now()}${hash ? `#${hash}` : ''}`;
         } else {
-          timeToggleBtn.classList.add('active');
-          timeToggleBtn.innerHTML = '🟢 Sanntid / Live';
+          mapFrame.src = currentMapUrl;
         }
+
+        statusMain.textContent = TIME_MODES[state.timeMode].label;
+        statusSub.textContent = 'Kobler til Blitzortung â¦';
+
+        loadTimer = window.setTimeout(showError, LOAD_TIMEOUT_MS);
       }
 
-      function loadMap() {
-        loading.classList.remove('hidden');
-        updateUIControls();
-        mapFrame.src = mapUrl();
+      function saveMapState() {
+        storage.set('lynkart-style', state.style);
+        storage.set('lynkart-zoom', state.zoom);
+        storage.set('lynkart-lat', state.lat);
+        storage.set('lynkart-lon', state.lon);
+        storage.set('lynkart-timemode', state.timeMode);
+        storage.set('lynkart-circles', state.circles);
+      }
+
+      function setTimeMode(mode) {
+        if (!Object.hasOwn(TIME_MODES, mode) || state.timeMode === mode) return;
+        state.timeMode = mode;
+        saveMapState();
+        loadMap();
+        showToast(TIME_MODES[mode].label);
+      }
+
+      function updateConnectionStatus() {
+        const online = navigator.onLine;
+        connectionBadge.classList.toggle('offline', !online);
+        connectionText.textContent = online ? 'LIVE' : 'AV';
+        connectionBadge.setAttribute(
+          'aria-label',
+          online ? 'Internettforbindelse aktiv' : 'Ingen internettforbindelse'
+        );
+      }
+
+      function openInfo() {
+        lastFocusedElement = document.activeElement;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeSheetBtn.focus();
+      }
+
+      function closeInfo() {
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        lastFocusedElement?.focus();
+      }
+
+      function trapDialogFocus(event) {
+        if (!backdrop.classList.contains('open') || event.key !== 'Tab') return;
+
+        const focusable = [...backdrop.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )].filter(element => !element.disabled);
+
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
 
       mapFrame.addEventListener('load', () => {
-        setTimeout(() => loading.classList.add('hidden'), 350);
+        window.clearTimeout(loadTimer);
+        hideError();
+        window.setTimeout(() => setLoading(false), 250);
+        statusMain.textContent = TIME_MODES[state.timeMode].label;
+        statusSub.textContent = `Kart lastet ${formatTime()} Â· hvitt er nyest`;
       });
 
-      timeToggleBtn.addEventListener('click', () => {
-        state.timeMode = state.timeMode === 'live' ? 'hour' : 'live';
-        localStorage.setItem('lynkart-timemode', state.timeMode);
+      latestBtn.addEventListener('click', () => setTimeMode('latest'));
+      hourBtn.addEventListener('click', () => setTimeMode('hour'));
+
+      mapStyleSelect.addEventListener('change', event => {
+        state.style = Number(event.target.value);
+        saveMapState();
         loadMap();
-        showToast(state.timeMode === 'live' ? 'Viser kun lynnedslag akkurat nå' : 'Viser historikk for hele den siste timen');
+        showToast(`Karttype: ${event.target.selectedOptions[0].textContent.trim()}`);
+      });
+
+      circlesBtn.addEventListener('click', () => {
+        state.circles = !state.circles;
+        saveMapState();
+        loadMap();
+        showToast(state.circles ? 'Lynringer er slÃ¥tt pÃ¥' : 'Lynringer er slÃ¥tt av');
       });
 
       document.getElementById('reloadBtn').addEventListener('click', () => {
-        loadMap();
+        loadMap({ cacheBust: true });
         showToast('Kartet oppdateres');
       });
 
-      document.getElementById('locateBtn').addEventListener('click', () => {
+      document.getElementById('retryBtn').addEventListener('click', () => {
+        loadMap({ cacheBust: true });
+      });
+
+      document.getElementById('openDirectBtn').addEventListener('click', () => {
+        window.open(currentMapUrl || buildMapUrl(), '_blank', 'noopener,noreferrer');
+      });
+
+      locateBtn.addEventListener('click', () => {
         if (!navigator.geolocation) {
-          showToast('Posisjon støttes ikke i denne nettleseren');
+          showToast('Posisjon stÃ¸ttes ikke i denne nettleseren');
           return;
         }
 
-        showToast('Finner posisjonen din …');
+        if (!window.isSecureContext) {
+          showToast('Posisjon krever at siden Ã¥pnes fra en sikker HTTPS-adresse');
+          return;
+        }
+
+        locateBtn.disabled = true;
+        locateBtn.setAttribute('aria-busy', 'true');
+        showToast('Finner posisjonen din â¦');
+
         navigator.geolocation.getCurrentPosition(
-          pos => {
-            state.lat = pos.coords.latitude;
-            state.lon = pos.coords.longitude;
-            state.zoom = 10; 
-            localStorage.setItem('lynkart-lat', String(state.lat));
-            localStorage.setItem('lynkart-lon', String(state.lon));
-            localStorage.setItem('lynkart-zoom', String(state.zoom));
-            
-            // Reposisjonerer iFrame-kartet direkte til dine GPS-koordinater
+          position => {
+            state.lat = position.coords.latitude;
+            state.lon = position.coords.longitude;
+            state.zoom = 10;
+            saveMapState();
+            locateBtn.disabled = false;
+            locateBtn.removeAttribute('aria-busy');
             loadMap();
-            showToast('Kartet er sentrert på din posisjon');
+            showToast('Kartet er sentrert pÃ¥ posisjonen din');
           },
-          err => {
-            showToast('Klarte ikke å hente posisjon. Sjekk telefonens innstillinger.');
+          error => {
+            locateBtn.disabled = false;
+            locateBtn.removeAttribute('aria-busy');
+
+            const messages = {
+              1: 'Posisjonstilgang ble ikke tillatt',
+              2: 'Telefonen klarte ikke Ã¥ finne posisjonen',
+              3: 'PosisjonssÃ¸ket tok for lang tid'
+            };
+
+            showToast(messages[error.code] || 'Klarte ikke Ã¥ hente posisjonen');
           },
-          { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+          {
+            enableHighAccuracy: true,
+            timeout: 12000,
+            maximumAge: 60000
+          }
         );
       });
 
-      const openSheet = () => { backdrop.classList.add('open'); closeSheetBtn.focus(); };
-      const closeSheet = () => { backdrop.classList.remove('open'); infoBtn.focus(); };
+      fullscreenBtn.addEventListener('click', async () => {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+            return;
+          }
 
-      infoBtn.addEventListener('click', openSheet);
-      closeSheetBtn.addEventListener('click', closeSheet);
-      backdrop.addEventListener('click', e => { if (e.target === backdrop) closeSheet(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+          if (mapSection.requestFullscreen) {
+            await mapSection.requestFullscreen();
+          } else if (mapSection.webkitRequestFullscreen) {
+            mapSection.webkitRequestFullscreen();
+          } else {
+            showToast('Bruk Safari-menyen eller legg siden pÃ¥ Hjem-skjermen for fullskjerm');
+          }
+        } catch {
+          showToast('Fullskjerm ble ikke tilgjengelig');
+        }
+      });
 
-      window.addEventListener('offline', () => showToast('Ingen internettforbindelse'));
-      window.addEventListener('online', () => { showToast('Tilkoblingen er tilbake'); loadMap(); });
+      infoBtn.addEventListener('click', openInfo);
+      closeSheetBtn.addEventListener('click', closeInfo);
+      backdrop.addEventListener('click', event => {
+        if (event.target === backdrop) closeInfo();
+      });
 
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && backdrop.classList.contains('open')) {
+          closeInfo();
+        }
+        trapDialogFocus(event);
+      });
+
+      window.addEventListener('offline', () => {
+        updateConnectionStatus();
+        showToast('Ingen internettforbindelse');
+        statusSub.textContent = 'Kartet kan ikke oppdateres uten internett.';
+      });
+
+      window.addEventListener('online', () => {
+        updateConnectionStatus();
+        showToast('Internettforbindelsen er tilbake');
+        loadMap({ cacheBust: true });
+      });
+
+      window.addEventListener('resize', syncViewportHeight);
+      window.visualViewport?.addEventListener('resize', syncViewportHeight);
+      window.visualViewport?.addEventListener('scroll', syncViewportHeight);
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncViewportHeight();
+      });
+
+      syncViewportHeight();
+      updateConnectionStatus();
+      updateControls();
       loadMap();
     })();
   </script>

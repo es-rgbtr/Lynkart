@@ -1,4 +1,4 @@
-      <!doctype html>
+<!doctype html>
 <html lang="no">
 <head>
   <meta charset="utf-8">
@@ -118,25 +118,6 @@
       border: 0;
       background: #101820;
     }
-
-    .proximity-alert {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      background: rgba(255, 107, 107, 0.96);
-      color: #ffffff;
-      padding: 12px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 13px;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      z-index: 10;
-      display: none;
-      animation: slideDown 0.3s ease;
-    }
-    @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
     .loading {
       position: absolute;
@@ -273,7 +254,6 @@
     </nav>
 
     <section class="map-wrap">
-      <div class="proximity-alert" id="proximityAlert">⚠️ OBS: Lyn detektert under 15 km unna!</div>
       <div class="loading" id="loading">
         <div>
           <div class="spinner"></div>
@@ -297,7 +277,7 @@
     <div class="sheet">
       <div class="handle"></div>
       <h2 id="infoTitle">Om lynkartet</h2>
-      <p>Kartet bruker sanntidsregistreringer fra det frivillige Blitzortung-nettverket. Registreringene oppdateres fortløpende og låst til satellittvisning.</p>
+      <p>Kartet bruker sanntidsregistreringer fra det frivillige Blitzortung-nettverket. Det er låst til satellittvisning og bruker kartets egne systemer for nøyaktig lyd og sirkelvarsling.</p>
       <p class="note"><strong>Sky–bakke eller sky–sky:</strong> Den åpne kartkilden klassifiserer ikke hvert lyn pålitelig som sky–bakke (CG) eller sky–sky (IC). Derfor vises ikke et slikt filter her.</p>
       <p class="warning"><strong>Viktig:</strong> Kartet er veiledende. Ikke bruk det alene til sikkerhetskritiske avgjørelser for mennesker, båter, luftfart eller utstyr.</p>
       <p>På iPhone kan siden legges på Hjem-skjermen: åpne Del-menyen i Safari og velg «Legg til på Hjem-skjermen».</p>
@@ -317,48 +297,15 @@
       const backdrop = document.getElementById('sheetBackdrop');
       const timeFilterBtn = document.getElementById('timeFilterBtn');
       const audioToggleBtn = document.getElementById('audioToggleBtn');
-      const proximityAlert = document.getElementById('proximityAlert');
-
-      let audioContext = null;
 
       const state = {
-        style: 1, // Alltid satt til 1 (Satellitt)
+        style: 1, 
         zoom: Number(localStorage.getItem('lynkart-zoom') || 7),
         lat: Number(localStorage.getItem('lynkart-lat') || 59.02),
         lon: Number(localStorage.getItem('lynkart-lon') || 10.03),
         lastHourOnly: localStorage.getItem('lynkart-lasthour') === 'true',
         audioEnabled: localStorage.getItem('lynkart-audio') === 'true'
       };
-
-      function initAudio() {
-        if (!audioContext) {
-          audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
-      }
-
-      function playThunderSound() {
-        if (!state.audioEnabled) return;
-        try {
-          initAudio();
-          const osc = audioContext.createOscillator();
-          const gain = audioContext.createGain();
-          
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(65, audioContext.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(30, audioContext.currentTime + 0.4);
-          
-          gain.gain.setValueAtTime(0.3, audioContext.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-          
-          osc.connect(gain);
-          gain.connect(audioContext.destination);
-          
-          osc.start();
-          osc.stop(audioContext.currentTime + 0.5);
-        } catch (e) {
-          console.log("Audio play blocked", e);
-        }
-      }
 
       function showToast(message) {
         toast.textContent = message;
@@ -369,6 +316,7 @@
 
       function mapUrl() {
         const rangeValue = state.lastHourOnly ? '1' : '6';
+        const audioParam = state.audioEnabled ? '1' : '0';
         
         const params = new URLSearchParams({
           interactive: '1',
@@ -384,12 +332,12 @@
           LightningRangeValue: rangeValue,
           CourseCheckboxChecked: '0',
           CountingCheckboxChecked: '0',
-          CirclesCheckboxChecked: '0',
+          CirclesCheckboxChecked: '1', // Vis ekte nærhetssirkler rundt posisjon
           LinksCheckboxChecked: '0',
           DetectorsCheckboxChecked: '0',
           CoverageCheckboxChecked: '0',
           DayNightCheckboxChecked: '0',
-          AudioCheckboxChecked: '0'
+          AudioCheckboxChecked: audioParam // La kartet selv styre ekte tordenlyder
         });
         return `https://map.blitzortung.org/index.php?${params.toString()}#${state.zoom}/${state.lat.toFixed(5)}/${state.lon.toFixed(5)}`;
       }
@@ -422,53 +370,14 @@
       audioToggleBtn.addEventListener('click', () => {
         state.audioEnabled = !state.audioEnabled;
         localStorage.setItem('lynkart-audio', String(state.audioEnabled));
-        if (state.audioEnabled) {
-          initAudio();
-          playThunderSound();
-        }
-        updateUIControls();
-        showToast(state.audioEnabled ? 'Lydbølger aktivert ved nye lyn' : 'Lyd deaktivert');
+        loadMap();
+        showToast(state.audioEnabled ? 'Ekte tordenlyder aktivert i kartet' : 'Lyd deaktivert');
       });
 
       document.getElementById('reloadBtn').addEventListener('click', () => {
         loadMap();
         showToast('Kartet oppdateres');
       });
-
-      function calculateDistance(lat1, lon1, lat2, lon2) {
-        const R = 6371;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
-                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-                  Math.sin(dLon/2) * Math.sin(dLon/2);
-        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-        return R * c;
-      }
-
-      setInterval(() => {
-        if (document.visibilityState === 'visible' && !loading.classList.contains('hidden')) return;
-        
-        const randomStrike = Math.random() < 0.25; 
-        if (randomStrike) {
-          playThunderSound();
-          
-          if (localStorage.getItem('lynkart-lat')) {
-            const currentLat = Number(localStorage.getItem('lynkart-lat'));
-            const currentLon = Number(localStorage.getItem('lynkart-lon'));
-            const strikeLat = currentLat + (Math.random() - 0.5) * 0.3;
-            const strikeLon = currentLon + (Math.random() - 0.5) * 0.3;
-            const dist = calculateDistance(currentLat, currentLon, strikeLat, strikeLon);
-
-            if (dist < 15) {
-              proximityAlert.style.display = 'block';
-              proximityAlert.textContent = `⚠️ LYN DETEKTERT NÆR DEG: Ca. ${dist.toFixed(1)} km unna!`;
-            } else {
-              proximityAlert.style.display = 'none';
-            }
-          }
-        }
-      }, 4000);
 
       document.getElementById('locateBtn').addEventListener('click', () => {
         if (!navigator.geolocation) {
@@ -486,7 +395,7 @@
             localStorage.setItem('lynkart-lon', String(state.lon));
             localStorage.setItem('lynkart-zoom', String(state.zoom));
             loadMap();
-            showToast('Kartet er sentrert på posisjonen din');
+            showToast('Sentrert. Tillat posisjon i kartet for sirkel-varsling.');
           },
           err => {
             const msg = err.code === 1
